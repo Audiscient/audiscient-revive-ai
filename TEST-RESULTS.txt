@@ -1,7 +1,25 @@
 AUDISCIENT REVIVE AI 3.28.0     /     WINDOWS PRE-RELEASE
 December 16, 2026     /     Windows x64     /     Go 1.27.5
 
-SOURCE DRAFT FOLLOW-UP     /     December 16, 2026
+PUBLIC PREVIEW     /     v3.28.0-preview.1
+260 top-level Windows x64 tests passed. Zero failed. Zero skipped.
+Both architectures compiled. ARM64 was not run on hardware.
+The demo and the recovery evidence checks below passed again.
+
+Four Git tests failed on the first hosted run. Git reported the long
+name of a Windows directory selected by its short name. The verifier
+now checks directory identity and still rejects a different root.
+A new regression test covers that boundary. The next two hosted
+workflows passed.
+
+A local test also crashed while unregistering a hidden window. The
+test harness now retains the class name until Windows finishes cleanup.
+One earlier local Undo check reported access denied. It did not recur
+in the full run or in five repeated runs of the four focused checks
+for chat and installer windows, Undo and Git directory identity.
+The static analysis findings and limitations below still apply.
+
+EARLIER SOURCE CHECK     /     December 16, 2026
 259 top-level Windows x64 tests passed. Zero failed. Zero skipped.
 The isolated Windows build used Go 1.27.5 with vendored dependencies.
 Both x64 and ARM64 compiled. Only x64 was exercised locally.
@@ -21,7 +39,7 @@ This follow-up adds two top-level tests to the tagged preview. It does
 not change the tag, establish real-world accuracy or certify a release.
 The native review findings and scope limits below still apply.
 
-TAGGED PREVIEW     /     LOCAL EXECUTION
+EARLIER LOCAL TAG v3.28.0     /     LOCAL EXECUTION
 257 top-level Windows tests passed. Zero failed. Zero skipped.
 110 of those tests were also run separately with Run-Preview-Checks.cmd.
 Six of the tests were also run with Verify-Demo.cmd.
@@ -35,7 +53,7 @@ The Windows executables were built in an isolated copy of the source.
 The runner used a temporary profile, a disposable Codex home, synthetic
 inputs and a hidden native Windows test window. Git for Windows 2.55.0
 was available. Module downloads were disabled for the Go build.
-The local equivalent of the Windows job ran. GitHub-hosted CI has not run.
+This earlier run predated the first GitHub-hosted workflow.
 
 Selected results
 - The native setup window accepted separate temporary locations. A

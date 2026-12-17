@@ -2,6 +2,7 @@
 
 ## 3.28.0 · Windows preview · December 16, 2026
 
+- Project history recovery now recognizes the Windows short and long names for the same Git folder. A different project, parent directory or linked folder remains outside the selected scope.
 - Audiscient Corruption Repair is now **Audiscient Revive AI**. The Windows app, file properties, help, transcripts, reports and launchers share the new name.
 - The original backup paths, settings, review decisions and restore receipts remain compatible. No migration is needed.
 - A new optional offline Windows setup lets you choose the application and backup folders on separate local drives. Run the portable app directly if you prefer.

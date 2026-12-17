@@ -17,7 +17,7 @@ If your computer freezes while Codex is saving a session, the last record may be
 
 This is an unsigned Windows preview. OpenAI has not endorsed this project.
 
-1. **Extract the Windows package.** For Intel or AMD PCs, use `AudiscientReviveAI-v3.28-Windows-x64.zip`. The ARM64 build is untested on Arm hardware. GitHub’s source ZIP requires a [local build](#build-and-test).
+1. **[Download the Windows preview](https://github.com/Audiscient/audiscient-revive-ai/releases) and extract it.** For Intel or AMD PCs, use `AudiscientReviveAI-v3.28-Windows-x64.zip`. The ARM64 build is untested on Arm hardware. GitHub’s source ZIP requires a [local build](#build-and-test).
 2. **Try the demo first.** Open `Try-Recovery.cmd` and choose **Scan files**. Each run uses [fresh sample files](docs/evidence.md#try-the-windows-demo). Close the demo before switching to your own files.
 3. **Choose how to run the app.** Open `Setup.exe` to choose separate app and backup locations, or run `AudiscientReviveAI.exe` directly. Choose a private backup folder outside the app and the folder being scanned, ideally on a different physical drive.
 
