@@ -1,0 +1,6 @@
+{"type":"session_meta","payload":{"id":"demo-gap-03","cwd":"Demo / Backups"}}
+{"type":"event_msg","timestamp":"2026-12-14T19:00:00Z","payload":{"type":"user_message","message":"Can we keep a copy of these notes?"}}
+{"type":"response_item","timestamp":"2026-12-14T19:00:00Z","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Can we keep a copy of these notes?"}]}}
+{"type":"event_msg","timestamp":"2026-12-14T19:01:00Z","payload":{"type":"user_message","message":"This sample record is only in the earlier backup."}}
+{"type":"event_msg","timestamp":"2026-12-14T19:02:00Z","payload":{"type":"agent_message","message":"Keep the original session alongside the reading copy. A missing line cannot tell us what it used to say."}}
+{"type":"response_item","timestamp":"2026-12-14T19:02:00Z","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Keep the original session alongside the reading copy. A missing line cannot tell us what it used to say."}]}}
