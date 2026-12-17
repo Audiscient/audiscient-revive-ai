@@ -1,0 +1,48 @@
+name: Windows recovery checks
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Check recovery decisions, original bytes and diagnostic privacy
+        shell: pwsh
+        run: python -B tools/recovery_evidence.py
+      - name: Check six synthetic cases
+        shell: pwsh
+        run: |
+          $env:CODEX_HOME = Join-Path $env:RUNNER_TEMP "demo-profile"
+          $output = & .\Verify-Demo.cmd 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | Write-Output
+          $passes = @($output | Where-Object { "$_" -match '^--- PASS: Test' })
+          if ($exitCode -ne 0 -or $passes.Count -ne 6) {
+            throw "Expected six passing synthetic tests."
+          }
+      - name: Verify pinned rules and build both architectures
+        shell: pwsh
+        run: |
+          python -B tools/verify_schema.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\Build-Windows.cmd
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Run all Windows x64 tests with pass, fail and skip totals
+        shell: pwsh
+        run: python -B tools/check_windows.py
+      - name: Check both installers and portable packages
+        shell: pwsh
+        run: python -B tools/package_windows.py
