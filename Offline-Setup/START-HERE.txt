@@ -1,4 +1,4 @@
-AUDISCIENT REVIVE AI 3.29.0  |  OFFLINE WINDOWS SETUP
+AUDISCIENT REVIVE AI 3.29.1  |  OFFLINE WINDOWS SETUP
 Developed by Brandon Belong
 
 Extract this folder and open Install.cmd for automatic selection.
@@ -11,6 +11,9 @@ If you are unsure, check Settings > System > About > System type.
 Each Setup.exe contains the app, recovery readers, offline manual,
 demonstrations, notices, and verification tools. You can copy that one
 installer to the matching PC. No installer downloads another program.
+
+If Setup reports a blocked location, click Suggested folders. Review both
+paths before clicking Install. Existing folders will stay in place.
 
 Keep backups separate from both the app and the source. Start with the
 sample data and keep a second independent backup. Data loss is possible.
