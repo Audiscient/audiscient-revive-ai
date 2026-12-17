@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{.Session.Title}} · Audiscient Revive AI</title>
+<style>
+:root{color-scheme:light;--ink:#1b302f;--sub:#546765;--muted:#d1dcd7;--accent:#075e53;--paper:#f6f7f3;--gold:#88520d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 "Segoe UI",system-ui,sans-serif}
+header{background:#122f30;color:#f4faf7}
+nav,main{max-width:1040px;margin:auto;padding:0 32px}
+nav,.row,.meta,.tools,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{padding-block:17px;justify-content:space-between}
+.brand,.eyebrow,.tag{font-weight:700;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.07em}
+.brand svg{flex:none}
+.brand span{display:grid;gap:3px;color:#73d4b4;letter-spacing:.13em;font-size:11px}
+.brand strong{color:#f6f7f3;font-size:17px;line-height:1.2;text-transform:none;letter-spacing:0}
+svg{height:26px;width:26px;color:#73d4b4}
+nav .row a{color:#d6f6e8;font-size:14px}a{color:var(--accent);text-underline-offset:3px}
+.hero{padding:38px 0 22px}
+.eyebrow{color:var(--accent)}
+h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.15;font-size:clamp(28px,4.4vw,46px);margin:12px 0 18px;overflow-wrap:anywhere}
+.meta,footer,details{color:var(--sub);font-size:14px}.meta{gap:7px 22px}
+details{margin-top:14px;overflow-wrap:anywhere}summary{cursor:pointer;width:max-content;color:var(--accent);font-weight:600}
+dl{display:grid;grid-template-columns:115px 1fr;gap:6px;border-left:2px solid var(--muted);padding-left:15px}
+dd{margin:0;font:13px/1.6 Consolas,monospace;min-width:0}
+.notice{border-left:4px solid #be781d;padding:12px 16px;margin:0 0 16px;background:#fff1d7;color:#693e09}
+.tools{position:sticky;top:0;z-index:1;gap:10px;background:var(--paper);padding:12px 0;border-top:1px solid var(--muted);border-bottom:1px solid var(--muted)}
+input,select,button{height:42px;color:var(--ink);background:white;font:inherit;font-size:15px;border:1px solid #a6bbb3;border-radius:7px;padding:0 12px}
+input{flex:1;min-width:12em}button{cursor:pointer;font-weight:600;background:var(--accent);color:white;border-color:var(--accent)}
+:focus-visible{outline:3px solid #c3752e;outline-offset:3px}
+#count{font-size:14px;color:var(--sub);min-width:96px;text-align:right}
+article{margin:18px 0;padding:22px 25px 23px;background:#fff;border:1px solid #dae2dd;border-radius:11px;scroll-margin-top:105px;box-shadow:0 2px 3px #14262105}
+article.user{background:#e7f4ee;border-color:#c6e1d6}
+article.gap{background:#fff5e3;border-color:#edd7b4;color:#70450f}
+.row{gap:8px 16px;font-size:13px;color:var(--sub);padding-bottom:12px}
+.tag{color:#384e6d}.user .tag{color:#12664d}.gap .tag{color:var(--gold)}
+.row a{margin-left:auto;color:inherit;font-size:13px}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;unicode-bidi:plaintext}
+footer{align-items:flex-start;justify-content:space-between;padding:12px 0 46px;gap:10px}footer span{max-width:760px}
+#empty{text-align:center;padding:35px 0;color:var(--sub)}
+[hidden]{display:none!important}
+@media(max-width:640px){nav,main{padding-inline:16px}.hero{padding-top:24px}.tools{position:static;gap:8px}input{flex-basis:100%;min-width:0}
+article{padding:15px;margin:12px 0}.row{gap:5px 9px}.meta{gap:5px 13px}nav{gap:10px}dl{display:block}dd{margin-bottom:7px}#count{min-width:0;margin-left:auto}}
+@media print{body{background:white;font-size:11pt}header,.tools,footer a{display:none}article{box-shadow:none;break-inside:avoid}a{color:inherit;text-decoration:none}.hero{padding-top:0}}
+</style>
+</head>
+<body id="top">
+<header><nav aria-label="Saved copies"><span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4H4v20h8m4-20h8v20h-8M8 14h3l2-6 3 12 2-6h3"/></svg><span>Audiscient <strong>Revive AI</strong></span></span>
+<div class="row" style="padding:0"><a href="transcript.txt" download>Plain text</a><a href="messages.json" download>JSON</a><a href="manifest.json" download>Manifest</a></div></nav></header>
+<main>
+{{with .Session}}
+<section class="hero"><div class="eyebrow">Local transcript &nbsp; / &nbsp; {{.Source}}</div>
+<h1>{{.Title}}</h1>
+<div class="meta"><span><b>{{.Messages}}</b> message{{if ne .Messages 1}}s{{end}}</span><span><b>{{.Gaps}}</b> skipped record{{if ne .Gaps 1}}s{{end}}</span><span><b>{{.Mirrors}}</b> paired {{if eq .Mirrors 1}}copy{{else}}copies{{end}} hidden</span></div>
+<details><summary>Source and verification</summary><dl>
+<dt>Session</dt><dd>{{if .ID}}{{.ID}}{{else}}ID unavailable{{end}}</dd>
+<dt>File</dt><dd>{{.Relative}}</dd>
+{{if .Project}}<dt>Project</dt><dd>{{.Project}}</dd>{{end}}
+<dt>File modified</dt><dd>{{.Modified}}</dd><dt>SHA-256</dt><dd>{{.SHA256}}</dd></dl>
+Line numbers refer to the decoded session. The hash covers the original stored file, including compression. Paired copies are consecutive matching event and message records.</details></section>
+{{if .Issue}}<aside class="notice"><strong>Partial transcript.</strong> {{.Issue}} The missing text is unknown.</aside>{{end}}
+{{end}}
+<div class="tools" role="search"><input id="q" type="search" placeholder="Search message text" aria-label="Search message text">
+<select id="role" aria-label="Filter messages"><option value="">All entries</option><option value="user">You</option><option value="assistant">Assistant</option><option value="gap">Gaps</option></select>
+<button id="reset">Reset</button><span id="count" role="status">{{len .Lines}} entries</span></div>
+<div id="list">
+{{range .Lines}}<article class="{{.Role}}" id="line-{{.Line}}"><div class="row"><span class="tag">{{role .Role}}</span>{{if .Time}}<time datetime="{{.Time}}">{{.Time}}</time>{{end}}<a href="#line-{{.Line}}">Line {{.Line}}</a></div><div class="body" dir="auto">{{plain .Text}}</div></article>
+{{end}}</div>
+<div id="empty" hidden>No matching entries. Try a shorter phrase or reset the filters.</div>
+<footer><span>Reading copy of recognized conversation text. Tools, system instructions and attachments are excluded. Missing records may leave no trace. Keep the original session.</span><a href="#top">Back to top</a></footer>
+</main>
+<script>
+const q=document.querySelector('#q'),role=document.querySelector('#role'),count=document.querySelector('#count');
+const rows=Array.from(document.querySelectorAll('article'),a=>({a,text:a.querySelector('.body').textContent.toLowerCase()}));
+for(const t of document.querySelectorAll('time')){const d=new Date(t.dateTime);if(!isNaN(d)){t.title=t.dateTime;t.textContent=d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})+' · local time'}}
+function filter(){
+ const s=q.value.trim().toLowerCase();let n=0;
+ for(const {a,text} of rows){a.hidden=!!((role.value&&a.className!==role.value)||!text.includes(s));if(!a.hidden)n++}
+ count.textContent=n+' of '+rows.length;
+ document.querySelector('#empty').hidden=n!==0;
+}
+q.oninput=filter;role.onchange=filter;
+document.querySelector('#reset').onclick=()=>{q.value='';role.value='';filter();q.focus()};
+filter();
+</script>
+</body></html>
