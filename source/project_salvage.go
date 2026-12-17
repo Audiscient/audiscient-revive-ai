@@ -869,6 +869,22 @@ func projectVerifyGitBlob(oid string, b []byte) bool {
 	return false
 }
 
+// Git for Windows can expand an 8.3 path to its long spelling. Require
+// two existing, unlinked directories on the same volume and compare their
+// file identities. A parent repository must never widen the user's scope.
+func sameProjectGitRoot(selected, reported string) bool {
+	if !filepath.IsAbs(selected) || !filepath.IsAbs(reported) ||
+		rootKey(filepath.VolumeName(selected)) != rootKey(filepath.VolumeName(reported)) {
+		return false
+	}
+	a, err := safeExisting(selected, true)
+	if err != nil {
+		return false
+	}
+	b, err := safeExisting(reported, true)
+	return err == nil && os.SameFile(a, b)
+}
+
 func (c *projectCollector) collectGit(root string, options ProjectSalvageOptions) error {
 	exe, e := projectGitExecutable(root)
 	if e != nil {
@@ -884,8 +900,8 @@ func (c *projectCollector) collectGit(root string, options ProjectSalvageOptions
 	if e != nil {
 		return e
 	}
-	repo, e := canonical(strings.TrimSpace(string(b)))
-	if e != nil || rootKey(repo) != rootKey(root) {
+	repo := filepath.FromSlash(strings.TrimSuffix(strings.TrimSuffix(string(b), "\n"), "\r"))
+	if !sameProjectGitRoot(root, repo) {
 		return errors.New("Git repository extends outside the selected folder; select its root explicitly to recover history")
 	}
 	shallow, shallowErr := projectGit(c.ctx, exe, root, 1024, "rev-parse", "--is-shallow-repository")
