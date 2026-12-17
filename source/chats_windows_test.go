@@ -49,7 +49,7 @@ func TestWindowsFindChatsControls(t *testing.T) {
 	if x, _, e := registerClass.Call(uintptr(unsafe.Pointer(&wc))); x == 0 {
 		t.Fatal("test window registration", e)
 	}
-	defer user32.NewProc("UnregisterClassW").Call(ptr(name), ui.inst)
+	defer unregisterTestWindow(t, name, ui.inst)
 	h, _, err := createWindow.Call(0, ptr(name), ptr(u16("Temporary test window")), wsOverlapped|wsClipChildren, 0, 0, 960, 850, 0, 0, ui.inst, 0)
 	if h == 0 {
 		t.Fatal("test window", err)
@@ -208,6 +208,15 @@ func TestWindowsFindChatsControls(t *testing.T) {
 	}
 	if b, e := os.ReadFile(filepath.Join(root, rel)); e != nil || string(b) != testMsg+testMirror+testReply {
 		t.Fatal("source changed")
+	}
+}
+
+// Keep the UTF-16 name reachable as a typed pointer until the deferred call.
+// A uintptr saved at registration does not keep the Go allocation alive.
+func unregisterTestWindow(t *testing.T, name *uint16, instance uintptr) {
+	t.Helper()
+	if ok, _, err := user32.NewProc("UnregisterClassW").Call(uintptr(unsafe.Pointer(name)), instance); ok == 0 {
+		t.Error("unregister test window class", err)
 	}
 }
 

@@ -142,7 +142,7 @@ func TestSetupWindowAndShortcut(t *testing.T) {
 	if x, _, e := registerClass.Call(uintptr(unsafe.Pointer(&wc))); x == 0 {
 		t.Fatal(e)
 	}
-	defer user32.NewProc("UnregisterClassW").Call(ptr(name), ui.inst)
+	defer unregisterTestWindow(t, name, ui.inst)
 	h, _, err := createWindow.Call(0, ptr(name), ptr(u16("Setup")), 0x00ca0000|wsClipChildren, 0, 0, 718, 570, 0, 0, ui.inst, 0)
 	if h == 0 {
 		t.Fatal(err)
