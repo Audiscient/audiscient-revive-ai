@@ -1,0 +1,103 @@
+AUDISCIENT REVIVE AI 3.28.0     /     WINDOWS PRE-RELEASE
+December 16, 2026     /     Windows x64     /     Go 1.27.5
+
+SOURCE DRAFT FOLLOW-UP     /     December 16, 2026
+259 top-level Windows x64 tests passed. Zero failed. Zero skipped.
+The isolated Windows build used Go 1.27.5 with vendored dependencies.
+Both x64 and ARM64 compiled. Only x64 was exercised locally.
+Verify-Demo.cmd passed all six demo checks. The pinned rule digest matched.
+
+Run python tools/recovery_evidence.py from the repository root.
+- Six valid inputs passed the protected update check byte for byte.
+- Six uncertain inputs stayed out of repair and protected updates.
+- Six known defects were identified and withheld from protected updates.
+- All 18 input files retained their original bytes.
+- Five additional checks passed for NUL placement, compressed recovery,
+  approval scope, preservation of earlier copies and diagnostic privacy.
+
+The 18 cases belong to one top-level test. The five other checks and
+the demo overlap the full suite. These results describe synthetic inputs.
+This follow-up adds two top-level tests to the tagged preview. It does
+not change the tag, establish real-world accuracy or certify a release.
+The native review findings and scope limits below still apply.
+
+TAGGED PREVIEW     /     LOCAL EXECUTION
+257 top-level Windows tests passed. Zero failed. Zero skipped.
+110 of those tests were also run separately with Run-Preview-Checks.cmd.
+Six of the tests were also run with Verify-Demo.cmd.
+The smaller selections overlap the full suite.
+The optional python_toml test passed with a Python 3.13 baseline,
+then a missing interpreter.
+The release uses the native TOML parser.
+
+Method
+The Windows executables were built in an isolated copy of the source.
+The runner used a temporary profile, a disposable Codex home, synthetic
+inputs and a hidden native Windows test window. Git for Windows 2.55.0
+was available. Module downloads were disabled for the Go build.
+The local equivalent of the Windows job ran. GitHub-hosted CI has not run.
+
+Selected results
+- The native setup window accepted separate temporary locations. A
+  synthetic install kept existing settings and data. Setup refused
+  overlapping locations, changed payloads and unsafe archive members.
+  A temporary shortcut survived a second install attempt unchanged.
+  The packager also installed the embedded x64 app in a temporary
+  location and checked its SHA-256 and saved backup path. The setup
+  payloads in both archives were matched to their portable apps.
+- Restore and Undo kept separately verified before-change copies. A
+  blocked folder and a copy altered during the preflight each stopped
+  the operation before the first live replacement.
+- Windows file properties reported Audiscient Revive AI 3.28.0
+  on the x64 and ARM64 files. A native UI test checked the full name
+  and Brandon Belong credit. The About and Check files screens were
+  inspected on Windows x64.
+- Version 3.27 created a synthetic chat backup containing three rollouts.
+  Version 3.28 found all three, reported the known damaged file and
+  exported a compressed archived session to text and HTML with the new
+  name. Both the backup and source files kept their original hashes.
+- The native window displayed Clear review, removed the last cleared file
+  from the list and offered Back up changes. Reopen review reversed the
+  decision. A confirmed format error kept the button disabled. The backup
+  test compared the saved compressed bytes with the reviewed input.
+- Chat search identified the NUL-only row on line 213 in plain and
+  compressed rollouts. Escaped Unicode NULs remained readable. The app
+  kept duplicate keys, unfinished JSON and unreadable files separate
+  from confirmed errors.
+- The filtered chat list kept the exact archived path when two chat titles
+  matched. A test double intercepted the Explorer handoff. The app refused
+  a missing file. The tests did not launch Explorer.
+- A generated Zstandard session had 396 NULs on line 213. The proposal
+  retained 280 readable records in order, omitted one unreadable line
+  and preserved the original. Other layouts with the same count produced
+  different findings. No overwritten bytes were reconstructed.
+- Same-size edits invalidated a review decision. Conflicts and uncertain
+  sources did not displace validated backups in the synthetic cases.
+- Empty settings.json found a review-only match in both an earlier manual
+  copy and managed backup history. It was ineligible for automatic repair.
+- The restart path reloaded the Windows-protected receipt, checked hashes
+  and refused changed live targets, altered originals and a tampered receipt.
+  The tests simulated stops before the first replacement, between writes
+  and after the final write. Interrupted Undo was also exercised. A child
+  process exited without unlocking its disposable store and the next lock
+  succeeded. This is not a hardware power-loss test.
+- The question screen started with counts only. Adding and removing a
+  masked sample changed the preview. A test double handled submissions.
+- The Git verifier test first proved its synthetic marker worked. Reading
+  project history in the recovery tool did not trigger that marker.
+- The bundled offline rule set was reproduced byte for byte from the
+  upstream revision named in THIRD_PARTY.md.
+
+Static analysis
+Default go vet reported 12 possible unsafe.Pointer conversions in native
+Win32, SQLite, certificate and clipboard bindings, including a test. The
+other analyzers passed with -unsafeptr=false. These findings remain open
+for native API review. Test success alone cannot establish memory safety.
+See docs/native-review.md in the source distribution.
+
+Scope
+The ARM64 binaries were cross-compiled only. No outside assistant delivery,
+personal profile, cloud restoration, other PC, OS power loss or real disk
+failure was tested. Separate paths were tested on a single local volume.
+An unsigned pre-release needs further field evaluation.
+Use independent backups and the disposable demo before making live changes.

@@ -1,0 +1,435 @@
+## Check files | Scan without changing Codex
+
+DATA LOSS IS ALWAYS POSSIBLE
+Back up first. Revive AI makes verified safety copies before corrections to reduce the risk of loss. A damaged original can preserve only what remains. Make regular healthy backups with Scan files and Back up changes. This is a user-started backup, with no background schedule. Recovery covers supported local files and readable content in downloaded ChatGPT exports. It cannot restore your cloud account.
+
+FIRST RUN
+Audiscient Revive AI replaces Audiscient Corruption Repair and Belong Recovery. Your existing settings, reviews, index and backup folders keep their names. Leave those folders in place.
+
+Extract the whole ZIP. Open Setup.exe to install for your Windows account or open AudiscientReviveAI.exe to run directly from the extracted folder. Use x64 for Intel or AMD and ARM64 for Windows on Arm. The ARM64 build has been compiled only. This is an independent, unsigned preview. It runs locally. Try-Recovery.cmd opens a disposable set of examples that you can use to practice the complete workflow.
+
+SETUP AND STORAGE
+In Setup.exe, choose a drive or writable parent folder for the app. Check the full path shown. Setup adds Audiscient Revive AI\3.28.0 and will not replace an existing version folder. Pick a separate private folder for backups and safety copies. Choose another physical drive if possible. Leave the desktop shortcut checked if you want it, then select Install. Neither option requires Git.
+
+Both launch options use the same Windows user settings. File > Properties > Save copies in changes where future runs go. Keep the earlier folder to review previous backups or undo a restore. Changing paths will not move existing copies. To uninstall, close the app and remove only its installed version folder and optional shortcut. Keep all saved copies and user settings.
+
+THE THREE STEPS
+1. Choose Scan files. Watch files appear as they are checked.
+2. Choose Review repairs. On Repair copies, check the files you want and press Repair copies.
+3. On Restore, inspect the proposed changes. Close Codex and ChatGPT. Tick the copies you want, choose Restore selected and read the final confirmation.
+
+You can stop after any step. Scanning and preparing copies leave the source in place. A readable file with an unfamiliar layout does not need to be repaired. For a single file from a backup, use File > Choose individual files to repair. Choose the file you want checked. You do not need a second file to fix it.
+
+CHECK A BACKUP BY ITSELF
+Choose Open backup folder on the first screen or under File. Select a .codex folder you copied yourself. A renamed folder is fine. For a backup like D:\December Backup\.codex, select December Backup or .codex. You can paste the folder path into the Windows address bar and press Enter, then choose Select folder. The app also accepts quoted paths in File > Properties > Backup source.
+
+If the selected folder already has Codex settings or sessions, the app uses it directly. Otherwise it looks for an immediate .codex folder or a codex folder with recognizable data. If there are two candidates, open the desired one directly. For a renamed copy, choose the folder containing the files. Linked folders, a whole drive and a backup overlapping the current Codex folder are refused. No app-created receipt or installed profile is required.
+
+Backup only shows the selected copy. Scan again and File > Full rescan stay on this backup. Right-click a row for Rescan file or Properties. Select individual files and choose Repair a copy to write a separate result. Choose a private Save copies in location outside the source. File > Save report and File > Export > File checks as CSV save the checked backup results. The app keeps a separate scan index outside the backup when local preferences are available. A repair rechecks the source bytes before writing. This view has no move or backup update action.
+
+Choose Back to folders to keep your selection. Check backup only uses the same path. Choose Change backup or File > Open backup folder to pick another. File > Properties > Save changes remembers your selection for future launches. A pending recovery can use Add backup folder in Recovery. Resume or finish the plan before opening a different backup by itself.
+
+For practice, open Demo-Backup and choose Show all. For an empty file, a verified earlier match is shown for comparison only. Empty files can be intentional. Their size alone never authorizes a repair. File > Reopen safety folder is for a saved CodexRecovery-Repairs folder.
+
+CHECK YOUR CURRENT FILES AND AN OPTIONAL BACKUP
+
+1. Choose the Codex data folder. On most Windows PCs this is the .codex folder under your user profile. Look for sessions, archived_sessions or config.toml inside it. Choose an existing, private folder outside that source for Save copies in. A separate drive is a good choice for backups.
+
+If you have a previous copy, choose Add backup folder. Open the copied .codex folder itself, even if you renamed it. You should see config.toml, sessions or other data directly inside. Keep the backup source separate from the active folder and recovery work folders. Manually copied folders and dated snapshots stay read-only. Save copies in is the destination for new files.
+
+2. Click Scan files. Watch the rows change from Queued to Checking and then to results. Cancel discards an unfinished check. Scanning leaves the source files where they are.
+
+3. A new installation shows issues first when any are found. Use Show all or Only issues to switch views. Change folders shows the folder fields again. Click a row to read details. Right-click for Properties, Open file location or Copy path. Look at the path, the actual finding and any warnings before deciding whether to act.
+
+4. Choose Review repairs, or open the Repair copies tab. If you already ticked files, those choices carry over. Otherwise the app selects eligible, confirmed problems. Clear all keeps the selection empty until you make a new choice. Only checked files will be copied.
+
+UNDERSTAND A RESULT
+Select a row for a short explanation. Click Explain result or right-click the row and choose Explain result. Read the evidence, other possible explanations and the risks of changing that file. A parser error can identify invalid syntax without proving the cause. A failed read leaves the contents uncertain. If the cause is unclear, leave the source alone. Use Rescan file or compare an independent backup. Back or Esc returns to the list.
+
+FIND YOUR COPIES
+File > Properties > Save copies in sets the parent folder. Choose a private location outside your source and backup. The default is Documents. New copy and repair runs are kept in Codex Recovery Copies under the chosen parent. Use File > Open copies folder to find them. Before the first save the app shows where it will create that folder. Older work stays in its original location.
+
+Choose Save original only from Explain result when available to keep one exact copy without attempting a fix. Check files, Explain result and Rescan file do not create a permanent backup. The confirmation shows the planned Originals destination. Cancel leaves it untouched. Each approved run gets a new folder. For Repair a copy, the tool writes the original bytes and checks the saved copy before attempting a repair. If this fails, it skips that file. Show original selects the preserved file in Explorer. Review any replacement in Ready separately before using Recovery.
+
+These copies can contain private settings or chat text. Keep the entire run folder. A second folder on the same drive cannot protect against drive failure. Backup updates and chat exports keep their own destinations. For Move to Safety, see the recovery steps below.
+
+READING THE RESULTS
+The result describes the tests the app could run. It cannot establish that an entire chat or every expected setting is present.
+
+Verified    The file passed the supported checks for its type. For Codex settings this includes the bundled schema. For a log this includes its supported record layout. For a standalone SQLite database this includes integrity and declared foreign keys.
+Format valid    The file passed syntax or container checks. Application-specific meaning is unknown. A changed file at this level cannot replace an existing backup automatically.
+Readable    Each record parsed as JSON and the file has session metadata. A record shape or timestamp differs from the layouts this version recognizes. There is no evidence of damage from this difference. The app leaves it alone and blocks automatic replacement in either direction.
+Cleared    You allowed this exact version into backup checks. Explain result keeps the original finding. Choose Reopen review to withdraw that permission.
+Needs review    A session identity is unverified, another program may be writing, or there is another compatibility or access question. Keep the original. This result does not authorize a repair.
+Format error    A decoded format error was confirmed, but the surviving records could not be matched to a supported session. Leave it in place. Automatic repair and backup replacement are blocked.
+Recoverable    The checker confirmed a format problem and found readable records. A candidate may omit a line. Confirm omissions in the report before deciding whether to restore.
+Damaged    A stable, reproducible format problem was found, such as invalid raw NULs in decoded text or a repeated SQLite integrity failure. The checker cannot determine the cause or how much data existed before the problem.
+Unsupported    The checker identified another file type or cannot apply a suitable reader. No repair is offered.
+Check only    A private database snapshot passed. The size or companion files prevent single-file operations.
+
+WHAT THE APP VERIFIES
+The offline configuration rules check types, permitted options, required fields and nested settings in config.toml. A newer app may understand settings outside these rules. The checker cannot test runtime access, credentials, available models or every interaction between options. The rules never run commands from a configuration file.
+
+Rollouts are local session logs. The first session ID must match the UUID at the end of the filename when present. A further ID can belong to an explicitly linked parent. The reader checks the declared fork link and rejects conflicting or unrelated IDs. It recognizes token use, communication between agents and world state records. Different timestamps or additional record layouts alone never justify repair.
+
+A failed JSON check proves a format problem at the point checked. Unfinished writes, output from another version, duplicate keys, unusual encodings and unsupported records need different handling. A rollout repair needs stable reads and repeatable evidence such as raw NULs in decoded text. Syntax errors alone, the JSON literal null and zero bytes in a compressed container do not qualify. Use Show all to see informational rows.
+
+Open Demo-Accuracy as a backup and choose Show all. On Windows the two recognized files are Verified, the rollout with an unfamiliar type is Readable, one file is Format valid and two need review. None should be selectable for repair.
+
+The scan covers recognized active and archived rollout logs, history, the session index, top-level JSON, JSONL and TOML, and supported SQLite files at the top level or inside sqlite. It skips links and known sensitive names. It does not search every folder or inspect a ChatGPT account.
+
+CHECK BOTH FOLDERS
+Scan files checks current Codex data first and then the chosen backup in the same run. Choose Backup files to work with the second folder. Select a file and choose Repair a copy, or right-click a damaged row for that action alone. Use Current files to switch back. Each list remembers its own ticks. This does not write into your backup. A missing drive or unreadable backup requires attention. Reconnect it or select another source. Clear and check again to start a separate backup.
+
+For a backup from this app, select its Current folder, a dated snapshot containing the files or the older backup folder itself. Do not select the entire recovery store. If you leave Backup source blank at startup, the first check looks for the latest managed Current folder for this pair of Codex and save folders. It can also find the latest snapshot or older rolling backup in the same store.
+
+CLEAR A REVIEW FOR BACKUP
+1. In Check files, click Review (count) at the bottom to list files you can clear. You can also select a file directly in your results. Read Explain result and compare with an earlier copy if needed. A layout difference alone does not prove damage.
+2. If you trust this version, click Clear review at the bottom right or right-click the row and choose Clear review. The app rechecks that one file and updates the backup comparison. Checkboxes are for repair. Clearing a review leaves the file untouched.
+3. The file leaves the review list. Show all displays it as Cleared. To write the backup, go to Current files if needed, choose Back up changes or Create backup, then confirm the destination. The backup includes all eligible changes. Identical files in a managed backup stay in place. Review the report for any files held back.
+4. To reverse your decision, choose Show all if needed, select the row and choose Reopen review. The original result returns. Copies you already made stay in place. Each folder has its own decisions. To undo an approval for a saved copy, select it in Backup files.
+
+If Restore plan open appears, finish reviewing the plan first. Choose Scan again when ready to close the plan and refresh the file list. The saved copies stay in place. If any originals are outside Codex, return to Restore to check them first.
+
+Clear review is available for certain readable JSON records, standalone JSON files and valid TOML with unfamiliar settings. It does not override a confirmed format error, ambiguous JSON, conflicting session IDs, raw NULs in decoded text, a database warning or an unreadable file. For those results, read Explain result and try Rescan file when the source is stable. Save original only can preserve a copy where available.
+
+Approving a file only allows the app to consider it for a backup. A different or conflicting backup can still block replacement. The app keeps the original assessment in the file details and report. Approval never authorizes repair, installation or automatic recovery from that copy. A manual backup folder stays read-only. To include a file from it, use the folder as Backup source and scan both folders before starting the backup.
+
+The app saves decisions under Save copies in, in CodexRecovery-store\Backup reviews\approvals.json. Each decision uses the source folder, relative filename, file type and SHA-256. Different contents require a new check even if the size and date match. A new managed copy gets a separate decision after the copy is checked. Changing Save copies in switches to the decisions saved there. A previous repair-only decision never approves a backup.
+
+CREATE OR UPDATE A BACKUP
+1. Look at the file list. Click a row to see the reason for its proposed action. Backup available means an earlier copy could help repair that particular damaged file. The checkboxes select files to repair only.
+2. In Current files choose Back up changes, Create backup or Update backup. Read the destination and summary before confirming. This operation covers all eligible files in the scan, including the versions you cleared. A new Current folder is independent of the input you selected. The first run may copy unchanged healthy files to make it self-contained.
+3. Read the results. Open the CSV or text report to see every decision, including missing, damaged, unchanged, blocked and unverified files. File > Open last backup report locates the last report in this window. Open folder shows the backup. Use File > Properties to remember Current instead of an old manually selected folder.
+4. On later updates to that managed Current folder, identical files stay in place. The app copies the old bytes into Previous and verifies them before replacing a changed file. It never propagates deletions. A canceled update retains completed writes. Review the report and check both folders again.
+
+FAST CHECKS AND THE LOCAL INDEX
+The first scan reads the supported files on both sides. Next time it still looks for new and missing files. Indexed means a previous healthy result was reused. Open Properties on a row to see when it was checked, its file ID when available, its SHA-256 and the comparison. Review, damaged, busy and uncertain results get checked again. If nothing qualifies for copying, the managed backup button shows Up to date or Nothing to copy. No new backup report is needed. The first scan after upgrading rebuilds the earlier index using the new rules.
+
+On NTFS the shortcut checks the folder, relative path, file type, volume and file identity, byte count, creation time, modification time, filesystem change time and attributes. It also checks for conflicting log names and active database companions. A matching fingerprint is an estimate. It cannot detect every possible change to file contents. The app reads files again when it cannot obtain reliable metadata. Before copying a proposed change it verifies actual current bytes and any copy being replaced. Previous versions remain available. Files previously checked but unchanged are left in place.
+
+RESCAN ONE FILE
+If a row asks you to close Codex, close the application using the file. Do not move database companions. Right-click that row in Check Files or Repair copies and choose Rescan file. You can also do this from Backup files. The app bypasses stored results for the same path on both sides and checks known recovery candidates as needed. Other results keep their previous check times. This does not start a backup, repair or restore. A settings recovery offer still requires approval. Finish an active repair plan before beginning a new scan. The banner gives the time of the rescan and shows whether the result changed. When both hashes are available it also compares the bytes. Same result can mean that a new check found the same condition. Use Explain result to see the current reason.
+
+Use Scan again to find new files, moved chats or changes elsewhere. For suspected silent corruption choose File > Full rescan. This bypasses the index and runs fresh checks on every supported file in the selected folders. If an imported local ChatGPT export is open in this window its integrity checks also refresh. Cloud chats are outside the scan.
+
+READ THE INDEX
+After a completed check choose File > Open scan index folder. Open Scan-index.jsonl in a text editor. It lives under %LOCALAPPDATA%\CodexRecovery\ScanIndex, separate from your profile and input backups. It keeps the latest inventory for each current folder and save destination. The header identifies the folders, app version, counts and checksum. Each following file row pairs the available health results, reasons, metadata, parser counts, check times, hashes and backup decision. A missing or unreadable file may have no hash. Last come any local ChatGPT export checks, identified by name and path digest.
+
+Keep the index private. It contains paths, filenames and diagnostic metadata. It does not store message bodies or file contents. The checksum detects accidental damage. It is not a signature. An invalid index is ignored, and a new check can rebuild it. If the index cannot be saved, normal checks still work. Demo and safe-start windows reuse results in memory only.
+
+CHECK ONE JSON FILE
+Choose File > Check JSON file. Pick a local .json, .jsonl or .ndjson file, optionally compressed as .zst. Numbered downloads such as .jsonl(1).zst are supported here. This read-only check works on a private copy in memory and leaves your current scan and recovery plan alone. It does not add an arbitrary file to the live repair list. The maximum is 128 MiB stored and decoded, with a 64 MiB limit per JSON Lines record. For a very large export use Chats > Open ChatGPT export instead. A flagged result offers a preview for ChatGPT. Decline to keep the check local. Opening the preview does not share anything. Use All files to identify a possible JSON or JSON Lines file with another extension. The checker recognizes Zstandard by its signature. A mismatch stays under review. Identification never renames a file or makes it eligible for installation.
+
+READ A JSON RESULT
+A JSON document can span many lines. The parser checks for exactly one complete value. JSON Lines files contain one value per physical line. Codex logs normally require an object per line. Arrays, numbers, strings, true, false and null can all be valid JSON even if the application expects an object. Blank lines are counted separately.
+
+The report shows totals and the first four findings. Line, byte column and byte position start at 1 and refer to decoded UTF-8. A multibyte character takes more than one byte. A syntax error marks where the parser could no longer continue. An incomplete last record may be an active write. Close the writing app and check again.
+
+A raw NUL is not a valid JSON character. The literal null and the six characters \u0000 inside a quoted string are allowed. Zeros in the compressed container can be ordinary data. Passing a recompression test only confirms that the decoded bytes survived the round trip.
+
+• Exterior NULs surround an otherwise complete value. A proposed repair can retain the intact object.
+• A NUL-only line contains no visible JSON. Compare backups before allowing a line to be omitted. The parser cannot establish what was there before.
+• An interior NUL or another error after trimming the edges requires review. Never assume that joining the two sides reconstructs the original.
+• Duplicate keys at the same object level, ambiguous Unicode and parser limits require review. A healthy backup stays protected. Extract readable text can keep repeated keys separately for inspection.
+
+For a full Codex check, select the source and backup folders, choose Scan files and right-click the file for Verify offline. File > Export > File checks as CSV includes the parser summary. Ask Codex or ChatGPT offers a masked sample when a verified text location is available. A successful format check cannot establish that a conversation is complete.
+
+RIGHT-CLICK A FILE
+Verify offline makes a private copy in memory. It checks that the bytes still match, decodes supported Zstandard chats, parses the contents and distinguishes on-disk zero bytes from NULs in the decoded text. It tests recompression in memory and compares the decoded bytes. It never writes the test frame back. A decoder error alone, an uncertain encoding or a changing file calls for review. The offline checker also runs automatically on suspect files during Check files. Recheck after correcting a problem. A manual acknowledgement cannot bypass validation.
+
+ASK CODEX OR CHATGPT ABOUT A FILE
+1. Select a row and choose Ask Codex or ChatGPT. It starts with counts only. You can also right-click a supported result and explicitly choose Ask with a masked sample. For a downloaded file such as .jsonl(1).zst, use File > Check JSON file. Recovery checks a private copy. Back returns without sending anything.
+2. Review the exact question and evidence. Choose Add masked sample to include a short excerpt when a reliable text location is available. Remove sample returns to counts only. Review even a masked sample for identifying information. The next use of the main Ask button starts with counts only. A mark such as [00 x 396] represents exactly 396 consecutive NUL bytes. Locations refer to the decoded UTF-8 copy and start at 1. An asterisk masks one data byte. Some syntax, spacing and control markers remain visible. Unverified decoding, binary databases and cases without a reliable text location use counts only.
+
+SEND TO CODEX
+Choose this for an answer inside Recovery. The button immediately submits the entire preview as text, including any masked sample. It uses a separate, temporary request through the signed-in Codex command-line tool (CLI). This is a new request and does not fill an existing chat or attach a file. The CLI uses its own account, may record normal application activity and may count toward usage. Recovery does not send it the source path, the original, a private reading or a backup. Your check and repair tools still work offline.
+
+Recovery looks for a supported Windows installation signed by OpenAI. If you see a sign-in or installation message, you can choose Open ChatGPT instead. Stop ends the wait. Stopping or timing out cannot withdraw a request already sent. Check before retrying. A completed answer has View request and Copy answer. Recovery never applies suggestions automatically.
+
+OPEN CHATGPT
+This opens a draft. A masked .txt attachment can begin uploading as soon as the chat accepts it. Choose this only if you are comfortable sharing the preview. Click the empty message box in your intended conversation. For up to 35 seconds Recovery looks for an empty, focused ChatGPT or Codex composer in the supported desktop app. It tries the full prompt first. If the same box contains the expected text, Recovery can try a separate paste of the verified .txt copy. It never presses Send. Review the prompt and attachment before you send the message.
+
+If the desktop app cannot open, Recovery tries chatgpt.com. Paste the prompt with Ctrl+V. The website receives no prompt in its address. Recovery never types into a browser. An unsupported box, existing draft, different window or clipboard change can prevent the desktop paste. Stop or wait for the attempt to end, then check the draft before adding anything again.
+
+If the prompt is missing, use Copy prompt and Ctrl+V. If only the attachment is missing, choose Copy file and paste, or use Show file and drag in the .txt. The prompt already contains all sample details. Copy file and Show file appear only for a masked sample. They save the reviewed text in CodexRecovery-Samples under Save copies in. File > Show last ChatGPT sample locates the last saved file. Counts-only requests never create an attachment. Other apps and clipboard history can access clipboard data.
+
+A paste request cannot prove delivery. A sample cannot establish that a whole file is healthy or identify missing content with certainty. Keep the originals and compare any available backups before acting.
+
+Prepare for ChatGPT saves File-check.txt with diagnostics, without file paths or conversation text. For fully decoded UTF-8 session logs up to 32 MiB and at most 1 MiB of NULs it can also save Private-chat-reading.txt. [NUL] marks raw zero bytes in that reading. The private file may contain personal data, tool output or credentials. Read and redact before sharing anything. You decide what to attach manually. This action stays local. Ask Codex or ChatGPT is a separate action and never attaches this private reading. For unreadable streams try Extract readable text.
+
+COMPARING AN EARLIER COPY
+Before the second check, the app looks in your selected folder and recent history for this Codex folder and save location. It checks up to 10 managed Current folders, 30 Previous folders, 30 snapshots and the older rolling backup. It chooses the newest compatible file by modification time. Dates can be misleading. Always check the source and profile. If you have other copies, use Add backup folder to point to one directly. Backup for review means the candidate passed its own checks but the original could not be compared reliably. It cannot be installed automatically.
+
+The app looks for replacements for eligible problems. You can also add a folder after scanning, after moving a file to Safety or after reopening a recovery. Change backup lets you compare again. Clear drops the source and resets pending choices made from it. It leaves all files in place. Save the current path or a cleared field through File > Properties > Save changes to remember it next time.
+
+Backup available shows the file's local modification date. The file details give the time, location and comparison. A file date does not establish when the folder was copied. If the folder is unavailable, reconnect it and choose it again. To try this safely, run Try-Recovery.cmd, choose Add backup folder, select Demo-Backup from the extracted package and click Check files. Review rollout-gap-demo.jsonl.
+
+## Repair copies | Keep the original and fix a separate copy
+
+FROM A SCAN
+1. Choose Review repairs. You see only files eligible for repair. Check one file, several or all. No eligible files means the app found no safe repair to attempt.
+2. Check the location above the list. Change folders lets you change where to save copies. If you change a source folder, scan it before repairing.
+3. Choose Repair copies. A fresh check must still match the scan. The app creates a new folder under Codex Recovery Copies. Originals holds byte-for-byte copies verified by SHA-256. The app works on separate data and writes proposed replacements in Ready. A missing or unverified proposal cannot be selected for Restore.
+4. The app opens Restore for you. Open copies shows the run folder. Keep the whole folder private. A failed or canceled job may leave partial files there. Only verified entries in the current app window can be restored.
+
+For compressed chats, the app decompresses the working data, reads each JSON line, makes a proposal, recompresses in Zstandard and checks the decoded result against the proposed bytes. Complete lines keep their order, spacing and line endings. An unreadable line is never reconstructed by joining the words on either side. Where a repair would drop a line, the app first looks for a suitable verified backup. It checks the surviving records before offering that version. Review the date of any backup before choosing it.
+
+FROM A BACKUP OR SAFETY FOLDER
+1. Open a backup folder to check its contents. For one or more loose files in the same directory, choose File > Choose individual files to repair. Select the files that might need fixing. A Codex installation is unnecessary for copy-only work.
+2. Choose Repair a copy on a damaged backup row or tick several eligible files. These results are separate from the main repair list. The original backup stays intact.
+3. Check the destination before confirming. Choose Open copies to inspect Originals and Ready. Select a ready file to verify it or show it in Explorer.
+
+The picker supports JSON, JSON Lines, NDJSON and TOML, including config.toml.disabled. JSON formats may be Zstandard compressed. The limit is 128 MiB stored and decoded, or 4 MiB for TOML. A repaired disabled configuration is named config.toml only in Ready. SQLite files can be checked and compared with a healthy backup. The tool never strips zeros from a database.
+
+Omissions mean unreadable lines were excluded from the new copy. The original still contains them. A NUL-only line cannot establish what was there. Review the number of readable records. A copy passing its checks does not prove that it contains every original message. For more material, right-click a supported Codex log and choose Salvage contents.
+
+KEEP OR USE A COPY
+You can finish here. To consider a verified file for Codex, choose Review for restore. Loose or unrecognized filenames are for inspection only. For a matching file, the tool checks again and stages a separate proposal. A healthy current file, a different settings version or a conflicting log blocks replacement. For a previously moved file with a missing destination use File > Reopen safety folder first if its plan is closed. Only Restore selected with confirmation installs a reviewed copy.
+
+Right-click Find healthy backup to inspect a known match or choose another backup to compare. When the scan finds a compatible backup, Review backup can prepare that version instead. A backup can be older. Repair a copy always works from the selected source.
+
+START WITH ONE
+Use a checkbox to select a file. Clicking the filename shows details. A highlighted row and a checked box mean different things.
+
+• Drag across the text of several rows to draw a box. Release the mouse to add eligible rows. Hold Ctrl while starting the drag to uncheck them. Press Esc before releasing to cancel.
+• Use Check all or Uncheck all on a single page. On longer lists, Check page affects only that page of up to 200 rows. Choices on other pages stay selected. Clear all resets the entire selection.
+• With the list focused, Space toggles the highlighted row. Ctrl+A checks the current page. Review the total before approving. Starting a fresh check or changing the Codex folder clears the choices.
+
+NO CHECKBOX
+A blank file can be intentional. Empty, ambiguous, unsupported or changing files stay out of the repair selection. When in doubt, keep the source in place, choose Save original only if available and compare a backup.
+
+IF THE APP CANNOT FIX A FILE
+A repair aims to produce a usable replacement. A partial recovery keeps the records it can still read and identifies the ones omitted. You do not have to choose a repair method. Check omissions means a proposed copy leaves out at least one unreadable line. It remains unchecked for Restore.
+
+If no proposal is safe, keep the original. File > Extract readable text is an optional last step for text and code that can still be read. It exports fragments for inspection only. You cannot install a fragment export as a chat.
+
+Previous versions could move files to Safety. To finish an older run, choose File > Reopen safety folder. See Safety & backups before returning a held file.
+
+## Restore | Put checked copies back into Codex
+
+Before Restore or Undo replaces any existing file, Revive AI saves the current bytes for the full selection automatically. Use Open copies and look in Before changes for the dated Restore or Undo folder. The app checks the saved copies before the first replacement. If a copy fails or the drive is unavailable, it stops. Fix the storage issue before retrying. If a file was already moved into Safety, the saved originals protect it and the destination must still be empty.
+
+If you only want the external copies, you can stop here. Files on this page are proposals until you confirm Restore selected.
+
+1. Close Codex and ChatGPT before installing a copy. Review the status and details of each row. Ready means a candidate passed the available checks. It cannot establish historical completeness. Check the backup date and number of omitted records. Open folder lets you inspect the actual files.
+
+If you see a backup date, check whether it could predate a recent edit. In an older Safety run you can choose Use backup to stage a version from the selected backup folder. You can undo that choice before restoring.
+
+2. Tick the Ready copies you want. These choices are separate from your repair selection. By default every replacement starts unchecked. Check all can include older backups and incomplete sessions. Read their warnings before approving.
+
+3. Choose Restore selected. Check the destination and any warnings about lost records or older data. The app verifies the selected files and checks each one again as it is installed. For a copy-only repair the current file must match the verified original. For a moved original the destination must still be empty. A batch can succeed for some files and stop on another. Read each result.
+
+4. Verify the result before reopening Codex. Older runs with files in Safety also have Return originals. This puts all remaining held files back, including any damage, and skips installed repairs.
+
+UNDO AND CLEANUP
+Undo restore returns the previous bytes for the applicable restored files in this run. It also brings back their damage. It refuses changed targets. Use it only after reading the list in the confirmation.
+
+Clean up estimates the space occupied by duplicate prepared copies used for installation and asks before removing them. It checks the installed file and both safety copies first. It leaves separate copy exports, Safety, Originals, source backups, unused alternatives, reports and review files alone.
+
+File > Undo last restore works after closing the app, rescanning, or cleaning up a prepared duplicate. Choose the same Codex folder and Save copies in location, under the same Windows account on the same PC. The last Restore operation for that pair of folders is tracked. Restoring additional selections in the same open plan includes those selections. Starting a different restore replaces the previous undo record. Cleanup is only available in the open plan.
+
+Close Codex and ChatGPT before proceeding. The app verifies the current files and saved originals. Check the list before you confirm. A changed or missing replacement blocks automatic undo. Keep all copies, save any later work separately and compare before taking further action. A successful undo returns previous damage as well as the previous data.
+
+IF A RESTORE STOPS
+Use the same folders and choose File > Undo last restore. The app checks the protected record and compares the actual bytes. No changes happen just by opening the app or checking the record. Only matching installed replacements are offered for reversal. Files already back at their original bytes are left alone. Closing an interrupted record without undoing it leaves current files in place and ends that automatic undo. For files still held outside Codex, use File > Reopen safety folder and inspect the missing paths separately.
+
+Windows protects the last restore receipt under CodexRecovery-store in your save location. Save the whole folder. It cannot be recreated from the public report. Automatic undo is unavailable for a lost or unreadable receipt, earlier versions, advanced single-session tools or exported copies. Backup and Safety folders themselves can contain readable private information. This receipt does not encrypt those files.
+
+## Chats | Find a session or save a transcript
+
+FIND A LOCAL CODEX CHAT
+Choose the folder above sessions or archived_sessions. You can use a saved backup folder with the same layout. Enter a word or phrase and press Enter or click Search chats. An empty search lists the available sessions. Include archived chats if needed. Look in Search notes for skips or incomplete coverage.
+
+Search chats checks each local Codex rollout as it reads it. Only issues narrows the results to files that need attention. Show all chats restores your matches. Search notes explains incomplete coverage. A title or filename can match even if no message matches.
+
+Readable means the reader parsed the supported records. No check can prove a conversation is complete. Damaged means the file checker confirmed a format problem on matching reads. The preview includes the location of the first suspect record. Needs review can mean an unfinished write, a large record, ambiguous JSON or a different layout. Cannot check means the app could not reliably read this file. Close Codex and repeat the search when the folder is idle.
+
+Choose Show rollout or right-click a chat and choose Show rollout in Explorer. Explorer selects the exact active, archived or backup file that produced the row, including compressed .jsonl.zst files. Copy rollout path and Verify rollout offline use the same source. If it has moved or changed, repeat the search. The app never guesses by title. Downloaded ChatGPT transcripts have their own file locations and no inferred Codex rollout.
+
+To work on a confirmed issue, check the same folder in Check files. Compare the relative path before preparing a repair copy. Save transcript can preserve readable messages even if other records are unreadable.
+
+SAVE ONE CONVERSATION
+A Codex transcript includes review.html for offline reading, transcript.txt with decoded line numbers, messages.json with messages and gaps, and manifest.json with hashes. In the HTML reader you can filter speakers, search, jump to a line or print the current view. Clear filters before printing everything.
+
+The transcript keeps recognized user and assistant text. It can omit tool records, hidden context, attachments, unsupported message types or unreadable sections. A gap marks content that could not be read. Use Recover text and code for a deeper look.
+
+SAVE ALL CONVERSATIONS
+Back up all chats preserves readable source logs and the session index, including archived sessions, independent of your search. File > Export > All chats in one CSV creates a table of readable messages. Use raw backups for recovery and transcripts for reading.
+
+For a downloaded ChatGPT ZIP or JSON choose Open ChatGPT export. See the ChatGPT exports topic for instructions and account limits.
+
+## Project Files | Collect a separate project copy
+
+1. Choose a project folder containing your source files. Choose an existing save folder outside it. If you want to inspect recent committed versions, enable local Git history. The desktop app searches up to 10 recent commits when Git is available.
+
+2. Choose Find and export files. Use Cancel if necessary. Open review report to inspect current source, nearby backup files and earlier versions. Check the date, original path and hash. A prior version may be older than the one you want.
+
+3. Choose Create project copy. Review and approve the proposed list of whole files. Open project copy shows the new directory. Compare it to the original and inspect any recovered code before running it.
+
+The source tree stays in place. The app never checks out a commit or applies a patch. It looks for common text and code files and recognizable backup names. It skips many generated folders, links, credentials, binaries, media and dependencies. It cannot reconstruct erased disk sectors or unsaved editor buffers.
+
+For a script that appeared in a chat, use Extract readable text on the session. A block in a conversation may be a draft or example. Check it against the project before using it.
+
+## File & Properties | Set defaults and save reports
+
+File and Help are at the top left, above the five work tabs.
+
+PROPERTIES
+Choose File > Properties to set the Codex folder, save location and project folder together. Backup source is an optional previous copy. Set the defaults for following new results, showing issues only, opening the repair folder, starting with replacements unchecked, searching archived chats and including local Git history.
+
+Keep Start with every replacement unchecked on to make every restore choice yourself. Turning it off can preselect straightforward replacements in a new plan. Older backups and repairs with omissions start unchecked. The initial selection for moving originals always starts empty.
+
+Save changes stores these settings in %LOCALAPPDATA%\CodexRecovery\properties-v310.json. Version 3.28 also reads preferences saved by versions 3.10 through 3.27. Your saved issue filter is respected. The demos and safe start keep settings only in the current window. Cancel or Esc leaves Properties without applying edits.
+
+REPORTS AND EXPORTS
+File > Save report saves completed results as JSON. Ctrl+S saves a report, or saves the settings when Properties is open. A report cannot authorize a restore.
+
+File > Export offers a selected transcript, all chats in one CSV, file check results, recovery results or a full export. The full export includes available reports and readable active and archived chats, including applicable held chats and the latest ChatGPT export loaded in this window. Search filters do not limit it. Check Export-summary.json for gaps. CSV fields that might run as formulas get a leading apostrophe.
+
+Open last export reveals the latest saved output. Cancel export or Esc requests cancellation while exporting. File > Exit closes the program. Finish or record the location of your recovery first.
+
+## Zstandard & NULs | Understand a zero-byte warning
+
+CHECK THE DECODED TEXT
+A .jsonl.zst file is a Zstandard stream containing a sequence of JSON records. Binary compressed data often contains zero bytes. Their presence in the compressed bytes alone tells you nothing about text damage. The app decodes the stream before assessing its records.
+
+A raw NUL is the byte 00. The JSON value null, the digit 0 and the escape \u0000 are valid in the right context. Unicode encodings can also contain normal zero bytes. The app avoids stripping those to make a file appear valid.
+
+A PRACTICAL EXAMPLE
+If records 1 through 578 are complete and line 579 consists only of trailing raw NUL bytes, a repair may keep all 578 readable records. It counts the unreadable line as an omission. It cannot determine whether the padding once held another message. Check the number of preserved records and compare an older copy when available.
+
+WHAT THE APP CAN REPAIR
+• A complete log record with exterior zero padding can be kept. A complete JSON document with padding outside it may be repaired. TOML must still parse with settings after trailing zeros are removed from a completed line.
+• Raw zeros inside a word, number or message can mean missing data. Joining the two sides could invent content. Separate removal trials stay in Review. A partial rollout can omit a damaged record with a warning. Incomplete history and index candidates stay outside live recovery.
+• An empty or entirely zero-filled file has no surviving text to recover. Look for an earlier backup. A truncated or undecodable Zstandard stream may yield a readable prefix in Extract readable text.
+
+RECOMPRESSION
+For a repaired compressed rollout, the app writes a new .jsonl.zst candidate with a checksum, decodes it and compares the result with the proposed repaired bytes. It verifies the saved candidate again before restoration. The compressed bytes and size can change. The preserved original stays byte-for-byte intact. A round trip verifies the proposed text, without proving every original message survived or that Codex will display it.
+
+## ChatGPT exports | Read a downloaded ChatGPT archive
+
+After opening an export, Scan files also rechecks the original download, its preserved copy, the saved CSV and local transcripts against their import hashes in this window. A changed or missing copy and any known gaps are flagged for review. The status line summarizes the result. Click the status to read it in full. Backup reports list these checks separately. ChatGPT data stays in its separate export folder. You can right-click a saved transcript in Chats to verify that copy. This cannot check the live ChatGPT account or restore anything to the cloud.
+
+1. For a missing chat, check the account and archived chats first. If you have a ChatGPT data export, keep the download intact. The app accepts a ZIP containing supported conversation JSON files or a conversations JSON file on its own.
+
+2. Choose Chats > Open ChatGPT export or use File > Open ChatGPT export. Select the download and approve saving it in your private output folder. The app saves a verified backup in Originals, reads that copy and creates individual text files, All-chats.csv and ChatGPT-report.json. The input download stays in place.
+
+3. Search the results or open a saved transcript. Use Back to Codex chats to return to local sessions. The most recently opened export is available for combined exports in this window.
+
+The current branch appears first when it can be identified. Other branches are labelled. The reader extracts visible text and can miss unsupported messages. Attachments, media and hidden records can remain in the original backup even when absent from a transcript. Protect the entire export.
+
+If the ZIP directory is unreadable, try an intact download or a separate JSON. Earlier complete chats may survive a truncated JSON tail. Limits include a 32 GiB original, 2 GiB JSON, 64 MiB per conversation, 2,048 parts and 100,000 saved conversations per run.
+
+You can review a recovered text file and attach it to a new chat for context. This utility cannot recover a deleted cloud conversation, restore the original sidebar, repair arbitrary desktop caches or install an exported ChatGPT chat into Codex.
+
+## Extract text | Save surviving text or code
+
+Use File > Extract readable text, Recover text and code from Chats, or the context menu for a supported session. Choose one .jsonl or .jsonl.zst file or select a session from the results. Choose a separate save folder and click Export text and code.
+
+Open review report to inspect the findings. Open export folder shows the snapshot and saved artifacts. The app saves separate copies without installing anything. Treat every result as private.
+
+HOW TO READ THE REPORT
+• Whole records are complete JSON objects. Syntax alone cannot verify their meaning.
+• Readable spans are intact pieces of text kept apart at unreadable sections. Use the offsets and damage map to identify gaps.
+• A NUL-removal trial can join unrelated text. It is a guess for manual inspection. Do not install it as a session.
+• Code and filenames come from the conversation. A patch may be a proposal that was never used. Review before copying any text into your project.
+
+Partial results can occur when decoding fails or a limit is reached. The raw snapshot limit is 4 GiB and the decoded limit is 1 GiB. A single record can be up to 64 MiB. The report explains which material was skipped. If there is no surviving text, look for a backup or another export.
+
+## Advanced tools | Review a single session in detail
+
+Open Restore > Advanced tools for the earlier session workflow. Finish any active recovery first. Use this view when you need to compare older copies, record a decision or inspect a session individually.
+
+GUIDED STEPS
+Check the source and output folders. Scan Codex files, choose an unresolved file, then verify it again. Search for matching earlier copies. Search more locations can extend the search. Compare the proposed recovery and the number of intact records in Open recovery files. Approve an installation only after checking the exact source, candidate and destination. Close the source applications first. Undo last install depends on the current verified installation.
+
+ADVANCED CONTROLS
+Use the filter, paging and Unresolved only to narrow the results. Read file previews the selected source. Reveal in Explorer and Copy path locate it. If you open an external editor, avoid saving edits over the original.
+
+Pass records a false positive. Defer leaves a decision for later. Confirm issue records your review. Undo review reverses a decision. Verify / retry checks the file again. Reviews do not fix bytes.
+
+Backup selected and Backup all valid maintain earlier copies. Quarantine copy preserves a separate copy. Recover records extracts surviving records. Preview the exact backup before RESTORE backup. REPLACE recovery and ISOLATE live are separate actions that change the source. Isolation can make a session unavailable. For the two-copy Safety workflow, use the main Repair copies tab.
+
+Save scan report records results. Open output shows the saved files. The optional console examples and build instructions are in README.txt. The console prepare-repairs command prepares copies only and has no live move or install action.
+
+## Safety & backups | Find originals and resume a repair
+
+WHEN CONFIG.TOML BLOCKS STARTUP
+1. For the usual copy workflow, select the correct Codex folder and a private Save copies in folder. Add a trusted backup if available, then click Scan files. Scanning never moves config.toml.
+
+2. If config.toml is eligible, use Repair copies. Check the proposed settings before restoring. A replacement from an older backup can change permissions, models or tool settings. Close Codex and ChatGPT before confirming a restore.
+
+3. For a separate startup recovery procedure, choose File > Fix Codex startup. If a backup is offered there, No lets you review a fresh start instead. Confirm the separate prompt only if you want to set the file aside. Both paths save Originals\config.toml and move the original to Safety\config.toml.disabled. Open folder shows where they are stored. The fresh start can reset preferences and permissions.
+
+4. For a fresh start, leave Audiscient Revive AI open and reopen ChatGPT or Codex. The utility watches the path for two matching reads. A new blank file is valid TOML, but it has no saved settings. If the path stays empty, you can choose Use backup and Restore selected, or Return originals to undo the move. A newly created file is protected. A correct syntax check cannot prove settings are supported or that a startup error came from this file.
+
+KEEP BOTH COPIES
+Each move starts with a unique CodexRecovery-Repairs folder under Codex Recovery Copies. READ-ME-FIRST.txt records the locations. Originals holds verified backup bytes. Safety holds the actual moved originals. When saving to another drive, Safety remains beside the source on its original volume and Originals goes to the chosen drive. Leave both folders intact, including their relative paths.
+
+Ready contains proposed replacements. Review is for manual inspection. Repair-plan.json records the plan. The file hashes identify the exact bytes that were checked. Keep the folders private. This utility does not encrypt them or upload them.
+
+REOPEN A PLAN
+1. Close Codex and ChatGPT. Choose the same original Codex folder.
+2. Choose File > Reopen safety folder. Select the CodexRecovery-Repairs folder containing READ-ME-FIRST.txt. Use only a folder that you created and trust.
+3. The app verifies paired copies, rebuilds proposals for missing live paths and leaves them unchecked. Review the results in Restore. Existing files block a return. For the most recent installed replacements, use File > Undo last restore separately.
+
+WHAT THE BACKUP CHECK CAN PROVE
+Known system files must have the same relative path and pass the app's format checks. A SQLite database with journal, WAL or SHM files requires review. Keep its companion files with it. The app cannot establish who owned a database or detect every missing change. Use a trusted backup of this profile.
+
+For session logs the app checks the dated and archived folders. A moved session needs the same unique identifier in its filename. Otherwise the relative path must match, allowing compressed and plain versions of the same log. Multiple matches are blocked. Each readable original record must agree in its original position, including objects with external zero padding. A shorter log that would drop readable records, a conflicting chat ID or an unreadable compressed stream blocks the choice. No surviving records means the app cannot compare the content. Check dates and sources carefully. Extra records at the end can be accepted. Prepared replacements retain the original file format, with compressed results decoded and checked.
+
+The app does not merge diverging chats. This comparison is limited to supported local Codex files up to 128 MiB, also after decompression. ChatGPT exports are handled separately in Chats. No cloud data is changed.
+
+BUILD A BACKUP BEFORE DAMAGE
+PROTECTED UPDATES
+Current is under CodexRecovery-store in the save folder. Open folder takes you there. Its parent contains dated reports and Previous when an update has replaced an existing file. The first backup made from an external copy or older snapshot leaves that input intact. Selecting a different manual source starts a separate Current folder. Keep enough space for a first full copy and later versions. The app does not prune history.
+
+Checks compare hashes, file structure and supported relative paths. Eligible files must pass again immediately before copying. Logs may grow if all readable prior records still match. A shorter or divergent log keeps the healthy backup. Different paths or encodings for the same session need review before a backup update. Recovery can compare those alternatives separately. JSON records and settings must retain prior keys or structure. A changed system file needs a newer modification time. A smaller SQLite file or one with companion files needs review. These checks reduce risk but cannot prove that all information is present or that a backup is from the correct account.
+
+A verified current file can replace a confirmed damaged backup, with the earlier bytes preserved. Unverified inputs never replace a healthy copy. Supported files are limited to the formats and paths checked by Check files. The protected update limit is 128 MiB per file and after decompression. A file that exceeds a checker limit can require separate review even when structurally healthy. Unrecognized files and credentials excluded by the scanner are outside the inventory. Keep a separate full backup of your data.
+
+RAW CHAT ARCHIVES
+Back up all chats preserves readable raw logs, even damaged ones, and their index. Backups use CodexRecovery-store under the save location. Look in snapshots for a dated folder and Backup-report.txt. Use the same source and save folders to find earlier copies. The app considers up to 30 recent snapshots and the older managed backup.
+
+Keep a second copy on a separate drive before making changes to valuable data. If the source drive is failing, stop repeated scans and work on a stable copy.
+
+## Troubleshooting | Common problems and shortcuts
+
+NO RESULTS OR NO CHECKBOX
+Make sure the chosen folder contains the Codex data. Choose Show all to clear Only issues. Select the row for details. A known format can be checked even when it is ineligible for a live move. Close the writing app before retrying. The main repair limit is 128 MiB per file, stored and decoded. TOML checks are limited to 4 MiB.
+
+SQLITE STILL NEEDS REVIEW AFTER CLOSING THE APPS
+A database is binary. Zero bytes are expected. A write-ahead log (-wal) may hold committed changes even after the app closes. A shared-memory index (-shm) or a rollback journal (-journal) can also remain. Their presence alone cannot tell you that an app is running or that the database is damaged. Keep these files together. Never remove a companion or strip zero bytes to force a check.
+
+Right-click the main database and choose Rescan file, then Explain result. Windows uses SQLite integrity_check and foreign_key_check on a private copy. For a stable set, it copies the database and its WAL when present, checks their hashes and lets SQLite use a private index. It does not open the original with SQLite or replay a journal there. The combined database and WAL limit for this check is 512 MiB. A nonempty rollback journal, an incomplete WAL, changing bytes, permissions or a different file format can prevent a verdict. The Linux console cannot run the Windows check. The app checks the WAL header and frame checksums on a temporary copy. A reused log tail or an unfinished transaction can stop the check. A reference to a missing row can also be an application-level issue. Neither finding authorizes repair.
+
+Check only means the private snapshot passed the available structure and relationship checks. SQLite can only check relationships declared in the database. It cannot prove every transaction or expected table is present. A companion or a database larger than 128 MiB prevents single-file changes. Leave the set together. Compare a consistent backup if you need another opinion.
+
+RESTORE IS BLOCKED
+Read the warning and verify the paths in READ-ME-FIRST.txt. A changed candidate, missing copy, recreated live file or active writer can block the operation. Preserve both versions and compare them. Avoid overwriting the newer file to force a restore. If storage ran out, check both folders for the status of each file before attempting another move.
+
+STARTUP AND TESTS
+Launch-Safe.cmd starts without normal discovery. The separate developer tools package includes Launch-Diagnostic.cmd to help capture startup problems. Try-Recovery.cmd and Try-Find-Chats.cmd use disposable examples. Run-Synthetic-Tests.cmd in the developer tools runs the automated checks. Keep diagnostic logs private.
+
+KEYBOARD
+F1 opens this manual. Help > Help for the current tab goes to the relevant topic. In the manual, Ctrl+F focuses search, Enter finds a match, F3 finds the next and Esc goes back. Shift+F10 opens a focused row's menu. Space toggles one checkbox. Ctrl+A in a repair list checks the current page. Ctrl+S saves a report or applies Properties. Esc cancels a drag or an active export.
+
+## About | About this release
+
+Audiscient Revive AI
+Detect. Repair. Recover.
+
+Developed by Brandon Belong
+Version 3.28.0   •   Windows preview
+
+ABOUT THIS TOOL
+Checks and repairs work offline. You can choose to ask an AI assistant for a second opinion. This independent utility helps you check local Codex files, preserve damaged originals and recover readable conversations. It also works with downloaded ChatGPT exports. OpenAI has not endorsed this utility.
+
+LOCAL CHECKS AND OPTIONAL SHARING
+The app checks and repairs files on this computer. It does not send session data to the developer. A backup can contain private conversations and account information. Keep recovery folders private. Share a made-up example if you need to report a problem. Only use the optional assistant after reviewing the exact diagnostic. Online requests are subject to the receiving service’s terms and usage limits.
+
+BEFORE YOU START
+Try-Recovery.cmd opens disposable sample files. When working on your own data, read the findings before selecting a file. A file can pass a format check and still have missing content. Keep your original copies until you have verified the results.
+
+Every recovery feature is free to use. Select Back or press Esc to return to your work.

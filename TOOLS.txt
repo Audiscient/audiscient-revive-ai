@@ -1,0 +1,15 @@
+Audiscient Revive AI 3.28.0  |  Developer tools
+Developed by Brandon Belong
+
+Use Run-Synthetic-Tests.cmd for the full native suite. Run-Preview-Checks.cmd
+selects 110 tests. Git for Windows and closed Codex and ChatGPT processes
+are required for full coverage. The scripts print a log path. Keep logs private.
+
+The console utilities in bin support -help. To scan disposable data, use
+the matching executable with -mode check-files -root "C:\YourDemo".
+The separate app package includes synthetic examples. Launch-Diagnostic.cmd
+opens the console build with startup diagnostics and discovery disabled.
+Use the Windows app package for the usual three-step recovery workflow.
+
+x64 was exercised on Windows. The ARM64 binaries were cross-compiled only.
+These are unsigned preview builds.

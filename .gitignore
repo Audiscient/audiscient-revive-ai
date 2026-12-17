@@ -1,0 +1,111 @@
+# Local builds, release archives, caches and machine-specific settings
+/bin/
+/dist/
+*.exe
+*.syso
+*.test
+*.tmp
+*.log
+*.zip
+*.bundle
+*.dmp
+*.crash
+*.bak
+__pycache__/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Account data, signing material and local configuration
+.env
+.env.*
+.auth/
+.codex/
+.aws/
+.ssh/
+*.pfx
+*.p12
+*.pem
+*.key
+*.dpapi
+*.private
+config.toml
+config.toml.*
+auth.json
+credentials.json
+
+# Real profile data, sessions, chat exports and database sidecars
+# Only the checked-in rule set, fixture manifest and examples below need JSON.
+*.json
+*.jsonl
+*.ndjson
+*.zst
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.csv
+*.tsv
+chat.html
+conversations*.html
+transcript*.txt
+transcript*.md
+ChatGPT-export*
+Private-chat-reading.txt
+!/source/config-rules.json
+!/tools/fixtures.json
+
+# Automatic safety copies, repair runs, local receipts and reports
+CodexRecovery/
+CodexRecovery-*/
+Codex Recovery Copies/
+Revive AI Backups/
+ScanIndex/
+Originals/
+Ready/
+Safety/
+Before changes/
+Backup-report.txt
+File-check.txt
+Source-id.txt
+review.html
+*.intact.txt
+*.trial.txt
+
+# Keep the sample trees closed to new files by default. Permit traversal
+# and only the specific synthetic files reviewed for this project.
+/Demo-*/**
+!/Demo-*/**/
+/source/testdata/**
+!/source/testdata/**/
+!/Demo-Accuracy/config.toml
+!/Demo-Accuracy/history.jsonl
+!/Demo-Accuracy/sessions/2026/12/16/rollout-future.jsonl
+!/Demo-Accuracy/sessions/2026/12/16/rollout-valid.jsonl.zst
+!/Demo-Accuracy/settings.json
+!/Demo-Accuracy/state_5.sqlite
+!/Demo-Backup/config.toml
+!/Demo-Backup/logs_1.sqlite
+!/Demo-Backup/sessions/2026/12/14/rollout-gap-demo.jsonl
+!/Demo-Backup/settings.json
+!/Demo-Chats/archived_sessions/rollout-old-mix.jsonl.zst
+!/Demo-Chats/session_index.jsonl
+!/Demo-Chats/sessions/2026/12/14/rollout-gap-demo.jsonl
+!/Demo-Chats/sessions/2026/12/14/rollout-studio-notes.jsonl
+!/Demo-Recovery/archived_sessions/rollout-old-mix.jsonl.zst
+!/Demo-Recovery/config.toml
+!/Demo-Recovery/history.jsonl
+!/Demo-Recovery/logs_1.sqlite
+!/Demo-Recovery/session_index.jsonl
+!/Demo-Recovery/sessions/2026/12/14/rollout-gap-demo.jsonl
+!/Demo-Recovery/sessions/2026/12/14/rollout-studio-notes.jsonl
+!/Demo-Recovery/settings.json
+!/Demo-Recovery/state_5.sqlite
+!/Demo-Recovery/version.json
+!/source/testdata/companion.sqlite
+!/source/testdata/companion.sqlite-wal
+!/source/testdata/orphan.sqlite
+!/source/testdata/state.sqlite
