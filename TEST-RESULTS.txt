@@ -1,8 +1,8 @@
-AUDISCIENT REVIVE AI 3.29.0     /     WINDOWS PREVIEW
+AUDISCIENT REVIVE AI 3.29.1     /     WINDOWS PREVIEW
 December 16, 2026     /     Local build     /     Go 1.27.5     /     Python 3.13.15
 
 WINDOWS x64
-273 top-level tests passed. Zero failed. Zero skipped.
+277 top-level tests passed. Zero failed. Zero skipped.
 The test runner checks each name against the compiled test list.
 The 110 preview checks also passed with only Windows System32 on PATH.
 All six demo checks passed. These selections overlap the full suite.
@@ -18,6 +18,14 @@ in Windows paths of 227, 249, 289 and 501 characters, with the original
 hashes intact. Loose and packed history were exercised without a Git
 command in the reader's search path. An intentionally damaged test
 pack produced a warning and left the current file available.
+
+WINDOWS SETUP
+Seven installer tests passed, including four new regression tests.
+Temporary profiles reproduced a saved managed backup path and an
+occupied installation folder. The picker shows the backup parent.
+Suggested folders preview a separate installation. Existing files
+kept their contents, including when a folder appeared after preview.
+Unwritable paths and real storage devices can behave differently.
 
 NATIVE WINDOWS CHECKS
 Both x64 and ARM64 compiled. Default go vet ./... completed with no

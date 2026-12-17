@@ -25,6 +25,8 @@ This is an unsigned Windows preview. OpenAI has not endorsed this project.
 2. **Try the demo first.** Open `Try-Recovery.cmd` and choose **Scan files**. Each run uses [fresh sample files](docs/evidence.md#try-the-windows-demo). Close the demo before switching to your own files.
 3. **Choose how to run the app.** Open `Setup.exe` to choose separate app and backup locations, or run `AudiscientReviveAI.exe` directly. Choose a private backup folder outside the app and the folder being scanned, ideally on a different physical drive.
 
+**If setup stops**, click **Suggested folders**, check both paths and click **Install**. A numbered app folder keeps the existing installation intact. To use your previous backups, select the parent of `Codex Recovery Copies` or `CodexRecovery-store`. Setup leaves existing backups in place.
+
 ## Back up and recover
 
 | Goal | What to do |

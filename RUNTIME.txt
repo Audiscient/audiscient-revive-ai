@@ -1,4 +1,4 @@
-AUDISCIENT REVIVE AI 3.29.0  |  WINDOWS RUNTIME
+AUDISCIENT REVIVE AI 3.29.1  |  WINDOWS RUNTIME
 
 Installing or running
 Use a supported 64-bit Windows desktop with a writable local folder.

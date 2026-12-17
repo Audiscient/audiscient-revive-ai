@@ -1,4 +1,4 @@
-AUDISCIENT REVIVE AI 3.29     |     WINDOWS PREVIEW
+AUDISCIENT REVIVE AI 3.29.1   |     WINDOWS PREVIEW
 Detect. Repair. Recover.
 Developed by Brandon Belong
 
@@ -18,7 +18,11 @@ Extract the whole ZIP. Choose one way to start.
     Setup.exe                Install and choose both folders
     AudiscientReviveAI.exe   Run directly without installing
 
-Setup adds Audiscient Revive AI\3.29.0 under your chosen location.
+For a blocked location, click Suggested folders, review both paths, then
+click Install. A numbered app folder keeps an older installation intact.
+Choose the parent of Codex Recovery Copies when reusing your backup.
+
+Setup adds Audiscient Revive AI\3.29.1 under your chosen location.
 Pick a writable backup folder outside the app and Codex. A different
 physical drive is best. The desktop shortcut is optional. You can change
 Save copies in later using File > Properties. Old copies stay in place.

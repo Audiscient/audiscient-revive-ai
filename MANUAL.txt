@@ -9,7 +9,9 @@ Audiscient Revive AI replaces Audiscient Corruption Repair and Belong Recovery. 
 Extract the whole ZIP. Open Setup.exe to install for your Windows account or open AudiscientReviveAI.exe to run directly from the extracted folder. Use x64 for Intel or AMD and ARM64 for Windows on Arm. The ARM64 build has been compiled only. This is an independent, unsigned preview. It runs locally. Try-Recovery.cmd opens a disposable set of examples that you can use to practice the complete workflow.
 
 SETUP AND STORAGE
-In Setup.exe, choose a drive or writable parent folder for the app. Check the full path shown. Setup adds Audiscient Revive AI\3.29.0 and will not replace an existing version folder. Pick a separate private folder for backups and safety copies. Choose another physical drive if possible. Leave the desktop shortcut checked if you want it, then select Install. Neither option requires Git.
+In Setup.exe, choose a drive or writable parent folder for the app. Check the full path shown. Setup adds Audiscient Revive AI\3.29.1 and will not replace an existing version folder. Pick a separate private folder for backups and safety copies. Choose another physical drive if possible. Leave the desktop shortcut checked if you want it, then select Install. Neither option requires Git.
+
+If setup stops, read which field is blocked. Click Suggested folders, review both locations and click Install. Setup proposes a numbered folder if this version already exists. Existing backups stay in place. To keep using an earlier backup location, select the parent of Codex Recovery Copies or CodexRecovery-store. The Browse button shows this parent when you pick a managed subfolder. Keep the app and backup destination outside .codex, projects and source copies. Use a writable local folder without links.
 
 Both launch options use the same Windows user settings. File > Properties > Save copies in changes where future runs go. Keep the earlier folder to review previous backups or undo a restore. Changing paths will not move existing copies. To uninstall, close the app and remove only its installed version folder and optional shortcut. Keep all saved copies and user settings.
 
@@ -421,7 +423,7 @@ Audiscient Revive AI
 Detect. Repair. Recover.
 
 Developed by Brandon Belong
-Version 3.29.0   •   Windows preview
+Version 3.29.1   •   Windows preview
 
 ABOUT THIS TOOL
 Checks and repairs work offline. You can choose to ask an AI assistant for a second opinion. This independent utility helps you check local Codex files, preserve damaged originals and recover readable conversations. It also works with downloaded ChatGPT exports. OpenAI has not endorsed this utility.

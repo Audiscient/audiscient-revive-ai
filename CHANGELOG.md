@@ -1,6 +1,12 @@
 # Release notes
 
-## 3.29.0 · Windows preview · December 16, 2026
+## 3.29.1 · Windows preview · December 16, 2026
+
+- Use **Suggested folders** in Setup to preview separate local locations. When this version is already installed, Setup can propose a numbered folder. It leaves the earlier installation and backups in place.
+- Setup distinguishes occupied version folders, inaccessible drives, invalid folder names and protected data. Errors identify the app or backup field. Selecting a managed copies or store folder in Browse shows its parent before you install.
+- Four new setup tests cover old backup paths, occupied folders, invalid paths, protected sources and the backup picker. The package test also performs a second installation with existing folders.
+
+## 3.29.0 · Local preview · December 16, 2026
 
 - Install from the repository using `Offline-Setup/Install.cmd` or copy one matching Setup.exe to a Windows PC. Both installers embed the app, readers, manual and demos. Setup checks local components before writing the installation.
 - Project Files reads supported local Git history directly, including long Windows paths, detached commits, packed references and indexed object packs. This replaces the earlier calls to Git. Unsupported history stays visible as a partial result. The original project stays in place.
