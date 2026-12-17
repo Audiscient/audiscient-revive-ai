@@ -78,3 +78,15 @@ The [six demo checks](docs/demo.md) use synthetic data. The build creates `Audis
 Brandon Belong develops and maintains Audiscient Revive AI. To contribute, start with the [contribution guide](CONTRIBUTING.md) and [current testing priorities](docs/maintenance.md#next-checks).
 
 Copyright © 2026 Brandon Belong. Original code uses the [MIT License](LICENSE). Bundled components retain their [own licenses and notices](THIRD_PARTY.md).
+
+## Code signing policy
+
+**The Windows previews released so far are unsigned.** Audiscient Revive AI is applying to the SignPath Foundation for code signing. Approval is pending. The following attribution applies only to future releases explicitly marked as signed under this program.
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+[Brandon Belong](https://github.com/Audiscient) is the maintainer, committer, reviewer and signing approver. He reviews outside contributions and must manually approve each signing request for a release built from this repository by GitHub Actions.
+
+### Privacy policy
+
+Scans, backups and repairs run locally. Revive AI transfers information to other systems only when the user requests it. [Optional diagnostics](docs/guide.md#choose-what-to-share) let you review what you share. Sending to Codex submits the request immediately. Opening a ChatGPT draft with an attachment can start an upload before you send the message. See the [OpenAI privacy policy](https://openai.com/policies/privacy-policy/) and our [data safety guidance](SECURITY.md#data-boundaries).
