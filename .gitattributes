@@ -1,0 +1,16 @@
+* text=auto
+*.go text eol=lf
+*.html text eol=lf
+*.cmd text eol=crlf
+*.md text eol=lf
+*.yml text eol=lf
+*.zst -text
+*.sqlite* -text
+source/config-rules.json -text
+*.png -text
+*.py text eol=lf
+*.txt text eol=lf
+*.dpapi -text
+source/testdata/** -text
+source/vendor/** -text
+Demo-*/** -text
