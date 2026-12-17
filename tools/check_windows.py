@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = 260
+EXPECTED = 277
 
 
 def main():
@@ -29,6 +29,13 @@ def main():
             env[key] = str(profile)
         env.update(CODEX_HOME=str(codex), TEMP=temp, TMP=temp, GIT_CONFIG_GLOBAL=os.devnull,
                    GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
+        program = str(ROOT / "AudiscientReviveAI.Tests.exe")
+        listed = subprocess.run([program, "-test.list=^Test"], cwd=base, env=env,
+                                stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                                check=True, timeout=45).stdout.splitlines()
+        expected = {name for name in listed if re.fullmatch(r"Test\w+", name)}
+        if len(expected) < EXPECTED:
+            raise SystemExit(f"Expected at least {EXPECTED} runnable tests, found {len(expected)}")
         result = subprocess.run(
             [str(ROOT / "AudiscientReviveAI.Tests.exe"), "-test.v", "-test.timeout=12m"],
             cwd=base, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -52,7 +59,12 @@ def main():
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
                 stream.write(summary)
-        missing = len({name for _, name in rows}) < EXPECTED
+        recorded = {name for _, name in rows}
+        missing = expected - recorded
+        if missing:
+            print("Missing tests", sorted(missing))
+        if recorded - expected or len(rows) != len(recorded):
+            raise SystemExit("Unexpected or duplicate test result")
         if result.returncode or missing or counts["FAIL"] or counts["SKIP"] or "panic:" in result.stdout:
             raise SystemExit("Incomplete or unsuccessful test run. Do not release.")
 
