@@ -95,16 +95,13 @@ func publisherIsOpenAI(path string, handle syscall.Handle) bool {
 	if cert == 0 {
 		return false
 	}
-	head := (*struct {
-		size    uint32
-		context uintptr
-	})(unsafe.Pointer(cert))
-	if head.size < 16 || head.context == 0 {
+	context, ok := signerContext(cert)
+	if !ok {
 		return false
 	}
 	oid := []byte("2.5.4.10\x00")
 	var company [128]uint16
-	n, _, _ := syscall.NewLazyDLL(filepath.Join(systemDir, "crypt32.dll")).NewProc("CertGetNameStringW").Call(head.context, 3, 0, uintptr(unsafe.Pointer(&oid[0])), uintptr(unsafe.Pointer(&company[0])), uintptr(len(company)))
+	n, _, _ := syscall.NewLazyDLL(filepath.Join(systemDir, "crypt32.dll")).NewProc("CertGetNameStringW").Call(context, 3, 0, uintptr(unsafe.Pointer(&oid[0])), uintptr(unsafe.Pointer(&company[0])), uintptr(len(company)))
 	if n <= 1 || n > uintptr(len(company)) {
 		return false
 	}

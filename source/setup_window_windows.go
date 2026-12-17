@@ -20,6 +20,7 @@ const (
 	idInstallLink
 	idInstallGo
 	idInstallCancel
+	idInstallSuggest
 )
 
 type setupView struct {
@@ -70,7 +71,8 @@ func setupControls() {
 	label("setupAdvice", "A separate drive protects against drive failure. You can change this in File > Properties.", ui.smallFont, true)
 	control("BUTTON", "Create a desktop shortcut", idInstallLink, bsAutoCheckbox|wsTabstop, 0, ui.baseFont)
 	checkToggle(idInstallLink, true)
-	label("status", "This installs for your Windows account. Existing backups stay where they are.", ui.baseFont, true)
+	label("status", "Offline setup. No Python, Git or developer tools needed.", ui.baseFont, true)
+	button(idInstallSuggest, "Suggested folders")
 	button(idInstallCancel, "Cancel")
 	button(idInstallGo, "Install")
 	ui.ready = true
@@ -78,6 +80,7 @@ func setupControls() {
 	if e != nil {
 		setText(ui.labels["status"], "Setup stopped. "+e.Error()+" You can still use the portable app.")
 		setEnabled(idInstallGo, false)
+		setEnabled(idInstallSuggest, false)
 	}
 }
 
@@ -104,6 +107,7 @@ func setupLayout() {
 	labelAt("setupAdvice", 298, 36)
 	place(idInstallLink, m, 342, 285, 28)
 	labelAt("status", 384, 56)
+	place(idInstallSuggest, m, 456, 190, 38)
 	place(idInstallCancel, w-m-279, 456, 103, 38)
 	place(idInstallGo, w-m-166, 456, 166, 38)
 	updateSetupFolder()
@@ -168,8 +172,12 @@ func setupCommand(id, code int) {
 	if !ui.ready || ui.busy {
 		return
 	}
-	if id == idInstallParent && code == 0x300 {
-		updateSetupFolder()
+	if (id == idInstallParent || id == idInstallOutput) && code == 0x300 {
+		if id == idInstallParent {
+			wizard.options.alternate = 0
+			updateSetupFolder()
+		}
+		setText(ui.labels["status"], "Check both locations before installing. Suggested folders can help if a location is blocked.")
 		return
 	}
 	if code != 0 {
@@ -178,16 +186,38 @@ func setupCommand(id, code int) {
 	switch id {
 	case 2, idInstallCancel:
 		destroyWindow.Call(ui.hwnd)
+	case idInstallSuggest:
+		if wizard.installed != "" {
+			return
+		}
+		q, err := wizard.options.suggestedFolders()
+		if err != nil {
+			notify("Choose folders", err.Error(), 0x30)
+			return
+		}
+		setText(ui.controls[idInstallParent], q.parent)
+		setText(ui.controls[idInstallOutput], q.output)
+		wizard.options = q
+		updateSetupFolder()
+		note := "Review both suggestions and click Install. Existing backups stay where they are. Future copies will use the folder shown."
+		if q.alternate >= 2 {
+			note = "A version folder already exists. Review the new numbered app folder and backup location, then click Install. Nothing will be replaced."
+		}
+		setText(ui.labels["status"], note)
 	case idChooseParent, idChooseOutput:
 		field, title := idInstallParent, "Choose a drive or parent folder for Revive AI"
 		if id == idChooseOutput {
 			field, title = idInstallOutput, "Choose a backup folder on a local drive"
 		}
-		if path := explorerBackupFolder(title, textOf(ui.controls[field])); path != "" {
-			if field == idInstallOutput && filepath.Dir(path) == path {
-				path = filepath.Join(path, "Revive AI Backups")
+		if path := browseBackup(title, textOf(ui.controls[field])); path != "" {
+			note := ""
+			if field == idInstallOutput {
+				path, note = setupBackupSelection(path)
 			}
 			setText(ui.controls[field], path)
+			if note != "" {
+				setText(ui.labels["status"], note)
+			}
 		}
 	case 1, idInstallGo:
 		if wizard.installed != "" {
@@ -211,13 +241,13 @@ func setupCommand(id, code int) {
 		o.output = textOf(ui.controls[idInstallOutput])
 		ui.busy = true
 		setEnabled(idInstallGo, false)
-		setText(ui.labels["status"], "Checking the package and writing verified files…")
+		setText(ui.labels["status"], "Checking Windows components and the built-in package…")
 		updateWindow.Call(ui.hwnd)
 		app, e := o.install(setupPayload, setupDigest)
 		ui.busy = false
 		setEnabled(idInstallGo, true)
 		if app == "" {
-			setText(ui.labels["status"], "Setup stopped. Check the selected folders.")
+			setText(ui.labels["status"], "Setup stopped. Check the field named in the message or click Suggested folders, review both paths and try Install again.")
 			notify("Setup stopped", e.Error(), 0x30)
 			return
 		}
@@ -225,7 +255,7 @@ func setupCommand(id, code int) {
 		wizard.digest = setupApplicationHash
 		setText(ui.labels["setupHeading"], "Ready to use")
 		setText(ui.labels["setupIntro"], "Your app is installed. Existing backups and Codex files have not moved.")
-		for _, field := range []int{idInstallParent, idInstallOutput, idChooseParent, idChooseOutput, idInstallLink} {
+		for _, field := range []int{idInstallParent, idInstallOutput, idChooseParent, idChooseOutput, idInstallSuggest, idInstallLink} {
 			setEnabled(field, false)
 		}
 		note := "Open Revive AI to check your files. You can change the backup folder in File > Properties."

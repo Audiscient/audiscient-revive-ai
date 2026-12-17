@@ -1307,14 +1307,11 @@ func windowProc(h uintptr, m uint32, w, l uintptr) uintptr {
 			return 0
 		}
 	case 0x2c:
-		if l != 0 {
-			mm := (*menuMetrics)(unsafe.Pointer(l))
-			if mm.kind == 1 && mm.data >= 801 && mm.data <= 802 {
-				mm.width = uint32(scale(43))
-				mm.height = uint32(scale(26))
-				return 1
-			}
+		mm, ok := nativeValue[menuMetrics](l)
+		if ok && mm.kind == 1 && mm.data >= 801 && mm.data <= 802 && windowReply[menuMetrics](l, uint32(scale(43)), uint32(scale(26))) {
+			return 1
 		}
+		return 0
 	case 0x120:
 		if w>>16 == 0 && w&0xffff == 'f' || w&0xffff == 'F' && w>>16 == 0 {
 			return 2 << 16
@@ -1323,7 +1320,11 @@ func windowProc(h uintptr, m uint32, w, l uintptr) uintptr {
 			return 2<<16 | 1
 		}
 	case 0x2b:
-		if l != 0 && themeButton((*drawControl)(unsafe.Pointer(l))) {
+		draw, ok := nativeValue[drawControl](l)
+		if !ok {
+			return 0
+		}
+		if themeButton(&draw) {
 			return 1
 		}
 	case wmCreate:
@@ -1335,14 +1336,11 @@ func windowProc(h uintptr, m uint32, w, l uintptr) uintptr {
 		layout()
 		return 0
 	case wmGetMinMax:
-		if l != 0 {
-			p := (*minmax)(unsafe.Pointer(l))
-			minH := 705
-			if ui.mode == modeSessions || ui.mode == modeDeep {
-				minH = 810
-			}
-			p.MinTrackSize = point{int32(scale(900)), int32(scale(minH))}
+		minH := 705
+		if ui.mode == modeSessions || ui.mode == modeDeep {
+			minH = 810
 		}
+		windowReply[minmax](l, uint32(scale(900)), uint32(scale(minH)))
 		return 0
 	case wmCommand:
 		command(int(w&0xffff), int((w>>16)&0xffff))
@@ -1357,21 +1355,33 @@ func windowProc(h uintptr, m uint32, w, l uintptr) uintptr {
 		}
 	case wmNotify:
 		if l != 0 && ui.ready {
-			n := (*nmhdr)(unsafe.Pointer(l))
-			if n.IDFrom == idEasyList || n.IDFrom == idChatList || n.IDFrom == idList {
-				if n.Code == -12 {
-					return tintResult((*colorDraw)(unsafe.Pointer(l)))
+			n, ok := listNotice(l)
+			if !ok {
+				return 0
+			}
+			if n.Code == -12 {
+				d, valid := nativeValue[colorDraw](l)
+				if !valid || d.hdr != n {
+					return 0
 				}
-				if n.Code == -5 && !ui.busy {
-					var pt point
-					user32.NewProc("GetCursorPos").Call(uintptr(unsafe.Pointer(&pt)))
-					if showRowMenu(int(n.IDFrom), pt.X, pt.Y, false) {
-						return 1
-					}
+				ret := tintResult(&d)
+				if d.stage == 0x30001 {
+					windowReply[colorDraw](l, d.text, d.back)
+				}
+				return ret
+			}
+			if n.Code == -5 && !ui.busy {
+				var pt point
+				user32.NewProc("GetCursorPos").Call(uintptr(unsafe.Pointer(&pt)))
+				if showRowMenu(int(n.IDFrom), pt.X, pt.Y, false) {
+					return 1
 				}
 			}
 			if n.IDFrom == idEasyList && simpleMode() && n.Code == -101 {
-				onEasySelection((*listChange)(unsafe.Pointer(l)))
+				c, valid := nativeValue[listChange](l)
+				if valid && c.Header == n {
+					onEasySelection(&c)
+				}
 				return 0
 			}
 			if n.IDFrom == idChatList && ui.mode == modeChats && !ui.chats.rendering && !ui.busy {
@@ -1381,9 +1391,16 @@ func windowProc(h uintptr, m uint32, w, l uintptr) uintptr {
 				return 0
 			}
 			if n.IDFrom == idList && n.Code == -101 && !ui.rendering && !ui.layingOut && ui.viewer == nil {
-				c := (*listChange)(unsafe.Pointer(l))
+				c, valid := nativeValue[listChange](l)
+				if !valid || c.Header != n {
+					return 0
+				}
 				if (c.NewState^c.OldState)&0xf000 != 0 && c.Item >= 0 && int(c.Item) < len(ui.indices) && !ui.busy && c.OldState&0xf000 != 0 {
-					f := ui.scan.Findings[ui.indices[int(c.Item)]]
+					index := ui.indices[int(c.Item)]
+					if index < 0 || index >= len(ui.scan.Findings) {
+						return 0
+					}
+					f := ui.scan.Findings[index]
 					want := c.NewState&0xf000 == 0x2000
 					old := uint32(0x1000)
 					if f.Decision == "PASSED" {
@@ -1491,6 +1508,21 @@ func trace(s string) {
 }
 func main() {
 	args := os.Args[1:]
+	if len(args) == 1 && args[0] == "-verify-runtime" {
+		if e := verifyRuntime(); e != nil {
+			fmt.Fprintln(os.Stderr, e)
+			os.Exit(1)
+		}
+		if len(setupPayload) > 0 {
+			files, e := installEntries(setupPayload, setupDigest)
+			if e != nil || hash(files[applicationFile]) != setupApplicationHash {
+				fmt.Fprintln(os.Stderr, "Invalid embedded application")
+				os.Exit(1)
+			}
+		}
+		fmt.Println(productName, version, "offline runtime OK")
+		return
+	}
 	if len(setupPayload) > 0 {
 		args = nil
 	}

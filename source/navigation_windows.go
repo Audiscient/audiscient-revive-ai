@@ -62,7 +62,7 @@ func openFolder(p string) error {
 	return nil
 }
 func copyPath(p string) error {
-	v, e := syscall.UTF16FromString(p)
+	v, e := clipboardUTF16(p)
 	if e != nil {
 		return e
 	}
@@ -73,9 +73,9 @@ func copyPath(p string) error {
 		return fmt.Errorf("Clipboard unavailable: %w", e)
 	}
 	defer close.Call()
-	h, _, e := kernel.NewProc("GlobalAlloc").Call(2, uintptr(len(v)*2))
-	if h == 0 {
-		return fmt.Errorf("Clipboard allocation failed: %w", e)
+	h, e := clipboardBlock(v)
+	if e != nil {
+		return e
 	}
 	owned := true
 	defer func() {
@@ -83,12 +83,6 @@ func copyPath(p string) error {
 			kernel.NewProc("GlobalFree").Call(h)
 		}
 	}()
-	pMem, _, e := kernel.NewProc("GlobalLock").Call(h)
-	if pMem == 0 {
-		return fmt.Errorf("Clipboard lock failed: %w", e)
-	}
-	copy(unsafe.Slice((*uint16)(unsafe.Pointer(pMem)), len(v)), v)
-	kernel.NewProc("GlobalUnlock").Call(h)
 	r, _, e = user32.NewProc("EmptyClipboard").Call()
 	if r == 0 {
 		return fmt.Errorf("Could not clear clipboard: %w", e)

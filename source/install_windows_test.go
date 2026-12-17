@@ -5,6 +5,7 @@ package main
 import (
 	"archive/zip"
 	"bytes"
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -18,7 +19,7 @@ func packageForTest(t *testing.T, extra string) []byte {
 	t.Helper()
 	var buf bytes.Buffer
 	z := zip.NewWriter(&buf)
-	files := map[string]string{applicationFile: "MZ-fake-test-only", "MANUAL.txt": productName, "LICENSE": "license", "demo/example.txt": "example"}
+	files := map[string]string{applicationFile: "MZ-fake-test-only", "MANUAL.txt": productName, "LICENSE": "license", "RUNTIME.txt": "built in", "Verify-Offline.cmd": "echo check", "demo/example.txt": "example"}
 	if extra != "" {
 		files[extra] = "blocked"
 	}
@@ -156,6 +157,25 @@ func TestSetupWindowAndShortcut(t *testing.T) {
 	if textOf(ui.labels["setupHeading"]) != "Install "+productName || !strings.Contains(textOf(ui.labels["setupIntro"]), tagline) {
 		t.Fatal("branding")
 	}
+	originalPicker := browseBackup
+	defer func() { browseBackup = originalPicker }()
+	chosen := filepath.Join(t.TempDir(), copiesDirectory)
+	if err := os.MkdirAll(chosen, 0700); err != nil {
+		t.Fatal(err)
+	}
+	browseBackup = func(title, initial string) string { return chosen }
+	setupCommand(idChooseOutput, 0)
+	if textOf(ui.controls[idInstallOutput]) != filepath.Dir(chosen) || !strings.Contains(textOf(ui.labels["status"]), "parent") {
+		t.Fatal("picker did not show parent")
+	}
+	oldVersion := wizard.options.destination()
+	if err := os.MkdirAll(oldVersion, 0700); err != nil {
+		t.Fatal(err)
+	}
+	setupCommand(idInstallSuggest, 0)
+	if !strings.Contains(textOf(ui.labels["setupLocation"]), version+" (2)") || wizard.options.alternate != 2 {
+		t.Fatal("fresh version not previewed")
+	}
 	parent := t.TempDir()
 	out := t.TempDir()
 	setText(ui.controls[idInstallParent], parent)
@@ -176,5 +196,156 @@ func TestSetupWindowAndShortcut(t *testing.T) {
 	before := read(t, shortcut)
 	if e := installLink(wizard.installed, desktop); e == nil || len(before) == 0 || !bytes.Equal(before, read(t, shortcut)) {
 		t.Fatal("replaced existing shortcut")
+	}
+}
+
+// Model an upgrade with an old, managed backup subfolder saved as the
+// destination and a pre-existing version directory. No user path is used.
+func testSetupProfile(t *testing.T) installOptions {
+	t.Helper()
+	base := t.TempDir()
+	t.Setenv("USERPROFILE", base)
+	t.Setenv("LOCALAPPDATA", filepath.Join(base, "Local"))
+	t.Setenv("CODEX_HOME", filepath.Join(base, ".codex"))
+	o, err := setupChoices()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return o
+}
+
+func TestSetupSuggestionsPreserveExistingFolders(t *testing.T) {
+	o := testSetupProfile(t)
+	old := put(t, o.destination(), "keep.txt", []byte("existing installation"))
+	saved := initialPreferences()
+	saved.Out = filepath.Join(o.output, copiesDirectory)
+	backup := put(t, saved.Out, "keep.txt", []byte("prior backup"))
+	if _, err := savePreferences(o.settings, o.expected, saved); err != nil {
+		t.Fatal(err)
+	}
+	o, err := setupChoices()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = o.validate(); err == nil || !strings.Contains(err.Error(), "Backup folder") || !strings.Contains(err.Error(), "parent") {
+		t.Fatal(err)
+	}
+	before := read(t, o.settings)
+	q, err := o.suggestedFolders()
+	if err != nil || q.alternate != 2 || !strings.HasSuffix(q.destination(), " (2)") {
+		t.Fatal(q, err)
+	}
+	if !bytes.Equal(before, read(t, o.settings)) {
+		t.Fatal("suggestion changed preferences")
+	}
+	for _, p := range []string{q.destination(), q.output} {
+		if _, e := os.Stat(p); !os.IsNotExist(e) {
+			t.Fatal("preview created a folder", e)
+		}
+		if err := os.MkdirAll(p, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := q.validate(); !errors.Is(err, errSetupOccupied) {
+		t.Fatal(err)
+	}
+	q, err = q.suggestedFolders()
+	if err != nil || q.alternate != 3 {
+		t.Fatal(q, err)
+	}
+	data := packageForTest(t, "")
+	exe, err := q.install(data, hash(data))
+	if err != nil || exe != filepath.Join(q.destination(), applicationFile) {
+		t.Fatal(exe, err)
+	}
+	if string(read(t, old)) != "existing installation" || string(read(t, backup)) != "prior backup" {
+		t.Fatal("old files modified")
+	}
+	if _, err = q.install(data, hash(data)); err == nil {
+		t.Fatal("installed twice into same directory")
+	}
+}
+
+func TestSetupExplainsBlockedPaths(t *testing.T) {
+	o := testSetupProfile(t)
+	base := os.Getenv("USERPROFILE")
+	for _, tc := range []struct{ p, reason string }{
+		{filepath.Join(base, ".CoDeX", "nested"), ".codex"},
+		{filepath.Join(base, "sub", "CodexRecovery-store", "old"), "parent"},
+		{filepath.Join(base, "sub", "bad?name"), "Windows cannot use"},
+		{filepath.Join(base, "sub", "NUL"), "Windows cannot use"},
+		{filepath.Join(base, "sub", "target."), "Windows cannot use"},
+	} {
+		q := o
+		q.output = tc.p
+		if err := q.validate(); err == nil || !strings.Contains(err.Error(), "Backup folder") || !strings.Contains(err.Error(), tc.reason) {
+			t.Fatal(tc.p, err)
+		}
+	}
+	block := put(t, o.parent, productName, []byte("file"))
+	if err := o.validate(); err == nil || !strings.Contains(err.Error(), "App folder") || errors.Is(err, errSetupOccupied) {
+		t.Fatal(err)
+	}
+	q, err := o.suggestedFolders()
+	if err != nil || q.parent == o.parent || string(read(t, block)) != "file" {
+		t.Fatal(q, err)
+	}
+}
+
+func TestSetupBackupPickerAndManagedFolders(t *testing.T) {
+	o := testSetupProfile(t)
+	for _, n := range []string{copiesDirectory, "CodexRecovery-store"} {
+		p := filepath.Join(o.output, n)
+		if err := os.MkdirAll(p, 0700); err != nil {
+			t.Fatal(err)
+		}
+		parent, note := setupBackupSelection(p)
+		if parent != o.output || !strings.Contains(note, "parent") {
+			t.Fatal(parent, note)
+		}
+		q := o
+		q.output = p
+		if err := q.validate(); err == nil {
+			t.Fatal("silently broadened a saved or typed selection")
+		}
+		q.output = filepath.Join(p, "run")
+		if err := q.validate(); err == nil {
+			t.Fatal("nested destination allowed")
+		}
+	}
+	root := filepath.VolumeName(o.parent) + string(filepath.Separator)
+	if path, _ := setupBackupSelection(root); path != filepath.Join(root, "Revive AI Backups") {
+		t.Fatal(path)
+	}
+	if path, note := setupBackupSelection(""); path != "" || note != "" {
+		t.Fatal("changed cancelled picker")
+	}
+}
+
+func TestSetupSuggestedFoldersRespectSources(t *testing.T) {
+	o := testSetupProfile(t)
+	p := initialPreferences()
+	p.Root = filepath.Join(os.Getenv("USERPROFILE"), "Documents")
+	p.Project = filepath.Join(os.Getenv("LOCALAPPDATA"), "Programs")
+	p.Earlier = filepath.Join(os.Getenv("USERPROFILE"), "Revive AI Backups")
+	if _, err := savePreferences(o.settings, o.expected, p); err != nil {
+		t.Fatal(err)
+	}
+	o, err := setupChoices()
+	if err != nil {
+		t.Fatal(err)
+	}
+	q, err := o.suggestedFolders()
+	if err != nil || within(q.destination(), p.Project) || within(q.output, p.Earlier) || within(q.output, p.Root) {
+		t.Fatal(q, err)
+	}
+	t.Setenv("CODEX_HOME", os.Getenv("USERPROFILE"))
+	if _, err = o.suggestedFolders(); err == nil {
+		t.Fatal("suggestions used a protected location")
+	}
+	for _, path := range []string{p.Root, p.Project, p.Earlier, q.destination(), q.output} {
+		if _, err := os.Stat(path); !os.IsNotExist(err) {
+			t.Fatal("created an unrequested folder", path)
+		}
 	}
 }

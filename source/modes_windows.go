@@ -372,7 +372,7 @@ func salvageDetails() {
 		}
 		b.WriteString("\r\nWhole records, surviving fragments and reconstruction candidates are kept distinct. A NUL-removal candidate is not proof that the original content has been recovered. Zero-filled regions contain no recoverable text.\r\n")
 	} else {
-		b.WriteString("1. Choose the project folder you want to recover from.\r\n2. Choose an export folder outside that project.\r\n3. Export, then open the review report to compare the recovered material.\r\n\r\nGit history can supply committed versions and files missing from the current folder when a usable local Git repository and Git installation are available. Current readable files and nearby supported backups can be inspected without Git.\r\n\r\nBinary/media files, credentials, linked paths and dependency/build folders are excluded. This does not recover deleted disk sectors or unsaved files. Code saved in Codex conversations can be extracted in File > Extract readable text mode.\r\n")
+		b.WriteString("1. Choose the project folder you want to recover from.\r\n2. Choose an export folder outside that project.\r\n3. Export, then open the review report to compare the recovered material.\r\n\r\nThe built-in reader can recover earlier versions from a local .git folder without a Git installation. Check the report for missing objects, shallow history or unsupported layouts.\r\n\r\nBinary/media files, credentials, linked paths and dependency/build folders are excluded. This does not recover deleted disk sectors or unsaved files. Code saved in Codex conversations can be extracted in File > Extract readable text mode.\r\n")
 	}
 	if message := ui.salvageMessages[ui.mode]; message != "" {
 		fmt.Fprintf(&b, "\r\nLATEST OPERATION\r\n%s\r\n", message)
@@ -600,7 +600,7 @@ func modeCommand(id, code int) bool {
 	case idModeProject:
 		switchMode(modeProject)
 	case idBrowseProject:
-		if p := browse("Choose one project folder to inspect (read-only)"); p != "" {
+		if p := browseBackup("Choose one project folder to inspect (read-only)", textOf(ui.controls[idProjectRoot])); p != "" {
 			setText(ui.controls[idProjectRoot], p)
 		}
 	case idChooseDeep:

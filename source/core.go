@@ -20,7 +20,7 @@ import (
 )
 
 const (
-	version     = "3.28.0"
+	version     = "3.29.1"
 	brandName   = "Audiscient"
 	toolName    = "Revive AI"
 	tagline     = "Detect. Repair. Recover."

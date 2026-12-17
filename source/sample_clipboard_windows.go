@@ -11,27 +11,28 @@ import (
 	"unsafe"
 )
 
+func clipboardUTF16(s string) ([]byte, error) {
+	chars, e := syscall.UTF16FromString(s)
+	if e != nil {
+		return nil, e
+	}
+	data := make([]byte, 2*len(chars))
+	for i, c := range chars {
+		binary.LittleEndian.PutUint16(data[2*i:], c)
+	}
+	return data, nil
+}
+
 // Encode only the reviewed text or its verified separate attachment.
 func sampleClipboardData(d reviewDraft, path string) (file, text []byte, err error) {
 	if !d.matches(path) {
 		return nil, nil, errors.New("Sample changed. Check the file again")
 	}
-	encode := func(s string) ([]byte, error) {
-		chars, e := syscall.UTF16FromString(s)
-		if e != nil {
-			return nil, e
-		}
-		data := make([]byte, 2*len(chars))
-		for i, c := range chars {
-			binary.LittleEndian.PutUint16(data[2*i:], c)
-		}
-		return data, nil
-	}
-	text, err = encode(d.text)
+	text, err = clipboardUTF16(d.text)
 	if err != nil || path == "" {
 		return
 	}
-	name, e := encode(path)
+	name, e := clipboardUTF16(path)
 	if e != nil {
 		return nil, nil, e
 	}
@@ -42,21 +43,55 @@ func sampleClipboardData(d reviewDraft, path string) (file, text []byte, err err
 	copy(file[20:], name)
 	return
 }
-func offerChatFormat(id uintptr, data []byte) bool {
-	if id == 0 || len(data) == 0 {
-		return false
+
+// Go owns the input. The new global block belongs to the caller until
+// SetClipboardData succeeds. Only the locked address is used during the copy.
+func clipboardBlock(data []byte) (uintptr, error) {
+	if len(data) == 0 {
+		return 0, errors.New("Empty clipboard data")
 	}
-	mem, _, _ := kernel.NewProc("GlobalAlloc").Call(0x42, uintptr(len(data)))
+	n := uintptr(len(data))
+	mem, _, _ := kernel.NewProc("GlobalAlloc").Call(0x42, n) // GHND
 	if mem == 0 {
+		return 0, errors.New("Clipboard allocation failed")
+	}
+	keep := false
+	defer func() {
+		if !keep {
+			kernel.NewProc("GlobalFree").Call(mem)
+		}
+	}()
+	capacity, _, _ := kernel.NewProc("GlobalSize").Call(mem)
+	if capacity < n {
+		return 0, errors.New("Clipboard buffer is too small")
+	}
+	addr, _, _ := kernel.NewProc("GlobalLock").Call(mem)
+	if addr == 0 {
+		return 0, errors.New("Clipboard lock failed")
+	}
+	valid := nativeSpan(addr, n, 1, true)
+	if valid {
+		moveNative.Call(addr, uintptr(unsafe.Pointer(&data[0])), n)
+	}
+	// A final successful unlock returns zero with NO_ERROR.
+	stillLocked, _, unlockErr := kernel.NewProc("GlobalUnlock").Call(mem)
+	if !valid || stillLocked != 0 || unlockErr != syscall.Errno(0) {
+		return 0, errors.New("Could not finish the clipboard copy")
+	}
+	keep = true
+	return mem, nil
+}
+
+func offerChatFormat(id uintptr, data []byte) bool {
+	if id == 0 {
 		return false
 	}
-	dst, _, _ := kernel.NewProc("GlobalLock").Call(mem)
-	if dst != 0 {
-		copy(unsafe.Slice((*byte)(unsafe.Pointer(dst)), len(data)), data)
-		kernel.NewProc("GlobalUnlock").Call(mem)
-		if ok, _, _ := user32.NewProc("SetClipboardData").Call(id, mem); ok != 0 {
-			return true
-		}
+	mem, err := clipboardBlock(data)
+	if err != nil {
+		return false
+	}
+	if ok, _, _ := user32.NewProc("SetClipboardData").Call(id, mem); ok != 0 {
+		return true
 	}
 	kernel.NewProc("GlobalFree").Call(mem)
 	return false

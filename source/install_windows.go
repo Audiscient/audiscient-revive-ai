@@ -23,10 +23,15 @@ const applicationFile = "AudiscientReviveAI.exe"
 type installOptions struct {
 	parent, output, settings, expected string
 	previous                           preferences
+	alternate                          int
 }
 
 func (o installOptions) destination() string {
-	return filepath.Join(o.parent, productName, version)
+	name := version
+	if o.alternate >= 2 {
+		name += fmt.Sprintf(" (%d)", o.alternate)
+	}
+	return filepath.Join(o.parent, productName, name)
 }
 
 func installPath(s string, driveOK bool) (string, error) {
@@ -36,8 +41,19 @@ func installPath(s string, driveOK bool) (string, error) {
 		return "", errors.New("Choose an absolute local path with a drive letter")
 	}
 	for _, part := range strings.Split(s[2:], "\\") {
-		if part != "" && (!filepath.IsLocal(part) || part == "." || strings.TrimRight(part, " .") != part || strings.EqualFold(part, ".codex") || strings.EqualFold(part, "CodexRecovery-store") || strings.EqualFold(part, copiesDirectory)) {
-			return "", errors.New("Choose a normal folder outside Codex and its recovery data")
+		if part == "" {
+			continue
+		}
+		switch {
+		case strings.EqualFold(part, ".codex"):
+			return "", errors.New("This is inside .codex. Choose a separate local folder")
+		case managedSetupName(part):
+			if driveOK {
+				return "", fmt.Errorf("Keep the app outside the recovery folder %q", part)
+			}
+			return "", fmt.Errorf("Revive manages %q. Select its parent folder or use Suggested folders", part)
+		case !filepath.IsLocal(part) || part == "." || strings.TrimRight(part, " .") != part || strings.ContainsAny(part, "<>\"|?*"):
+			return "", fmt.Errorf("Windows cannot use the folder name %q. Choose an ordinary folder on a local drive", part)
 		}
 	}
 	path := filepath.Clean(s)
@@ -46,17 +62,75 @@ func installPath(s string, driveOK bool) (string, error) {
 	}
 	kind, _, _ := kernel.NewProc("GetDriveTypeW").Call(ptr(u16(volume + "\\")))
 	if kind != 2 && kind != 3 && kind != 6 {
-		return "", errors.New("Choose a connected local drive")
+		return "", fmt.Errorf("Drive %s is not a connected local drive. Reconnect it or use Suggested folders", volume)
 	}
 	// Inspect the first existing ancestor before creating anything.
 	for here := path; ; here = filepath.Dir(here) {
 		if _, err := safeExisting(here, true); err == nil {
 			break
 		} else if !os.IsNotExist(err) || filepath.Dir(here) == here {
-			return "", err
+			return "", fmt.Errorf("Windows could not access %s. Choose a local, unlinked folder or use Suggested folders. %w", here, err)
 		}
 	}
 	return path, nil
+}
+
+func managedSetupName(part string) bool {
+	return strings.EqualFold(part, copiesDirectory) || strings.EqualFold(part, "CodexRecovery-store")
+}
+
+// The settings store the parent. The two managed children are created by
+// Revive. Only adjust a picker selection, where the new value is visible
+// before Install. Never silently broaden a typed or saved path.
+func setupBackupSelection(path string) (string, string) {
+	if path == "" {
+		return "", ""
+	}
+	if managedSetupName(filepath.Base(path)) {
+		if _, err := safeExisting(path, true); err == nil {
+			parent := filepath.Dir(path)
+			if _, err = installPath(parent, false); err == nil {
+				return parent, "Selected the parent of the recovery folder. Check the backup path before installing. Existing copies stay in place."
+			}
+		}
+	}
+	if filepath.Dir(path) == path {
+		return filepath.Join(path, "Revive AI Backups"), "Setup will create a backup folder on that drive."
+	}
+	return path, ""
+}
+
+var errSetupOccupied = errors.New("This app version folder already exists")
+
+// Selecting suggestions only previews paths. Nothing is created until the
+// user clicks Install. An occupied version directory is never reused.
+func (o installOptions) suggestedFolders() (installOptions, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return o, err
+	}
+	local := os.Getenv("LOCALAPPDATA")
+	copies := []string{
+		filepath.Join(home, "Documents", "Revive AI Backups"),
+		filepath.Join(home, "Revive AI Backups"),
+		filepath.Join(local, "Revive AI Backups"),
+	}
+	for _, parent := range []string{filepath.Join(local, "Programs"), filepath.Join(home, "Apps")} {
+		for _, out := range copies {
+			q := o
+			q.parent, q.output = parent, out
+			for q.alternate = 1; q.alternate <= 50; q.alternate++ {
+				err = q.validate()
+				if err == nil {
+					return q, nil
+				}
+				if !errors.Is(err, errSetupOccupied) {
+					break
+				}
+			}
+		}
+	}
+	return o, fmt.Errorf("No suggested pair is available. Choose two separate local folders. %w", err)
 }
 
 func (o *installOptions) validate() error {
@@ -73,21 +147,29 @@ func (o *installOptions) validate() error {
 	location := o.destination()
 	base := filepath.Dir(location)
 	if within(base, o.output) || within(o.output, base) || within(o.settings, base) {
-		return errors.New("Choose separate folders for the app and backups")
+		return errors.New("The app and backup locations overlap. Choose separate folders or use Suggested folders")
 	}
-	home, _ := os.UserHomeDir()
-	for _, path := range []string{location, o.output} {
-		if _, err = guardedDestination(path, filepath.Join(home, ".codex")); err != nil {
-			return err
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	for _, target := range []struct{ field, path string }{{"App folder", location}, {"Backup folder", o.output}} {
+		if _, err = guardedDestination(target.path, filepath.Join(home, ".codex")); err != nil {
+			return fmt.Errorf("%s. %w. Use Suggested folders for a separate location", target.field, err)
 		}
-		for _, src := range []string{o.previous.Root, o.previous.Project, o.previous.Earlier} {
-			if src != "" && within(path, src) {
-				return errors.New("Choose a destination outside your source and earlier backup folders")
+		for _, src := range []struct{ label, path string }{{"Codex", o.previous.Root}, {"project", o.previous.Project}, {"earlier backup", o.previous.Earlier}} {
+			if src.path != "" && within(target.path, src.path) {
+				return fmt.Errorf("%s. This is inside your saved %s folder. Choose a separate folder or use Suggested folders", target.field, src.label)
 			}
 		}
 	}
-	if _, err = os.Lstat(location); !os.IsNotExist(err) {
-		return fmt.Errorf("This version folder already exists or is unavailable. Choose another location or open the installed app in %s", location)
+	if _, err = installPath(base, true); err != nil {
+		return fmt.Errorf("App folder. %w", err)
+	}
+	if _, err = os.Lstat(location); err == nil {
+		return fmt.Errorf("%w at %s. Choose Suggested folders for a separate installation. Existing files will stay in place", errSetupOccupied, location)
+	} else if !os.IsNotExist(err) {
+		return fmt.Errorf("App folder. Windows cannot check %s. Choose a different Install under location. %w", location, err)
 	}
 	saved, digest, err := readPreferences(o.settings)
 	if err != nil || digest != o.expected || saved != o.previous {
@@ -128,7 +210,7 @@ func installEntries(payload []byte, digest string) (map[string][]byte, error) {
 		}
 		result[name] = data
 	}
-	if !bytes.HasPrefix(result[applicationFile], []byte("MZ")) || len(result["MANUAL.txt"]) == 0 || len(result["LICENSE"]) == 0 {
+	if !bytes.HasPrefix(result[applicationFile], []byte("MZ")) || len(result["MANUAL.txt"]) == 0 || len(result["LICENSE"]) == 0 || len(result["RUNTIME.txt"]) == 0 || len(result["Verify-Offline.cmd"]) == 0 {
 		return nil, errors.New("Required app files missing")
 	}
 	return result, nil
@@ -144,13 +226,16 @@ func (o installOptions) install(payload []byte, digest string) (string, error) {
 	if err = o.validate(); err != nil {
 		return "", err
 	}
+	if err = verifyRuntime(); err != nil {
+		return "", err
+	}
 	dest := o.destination()
 	if err = safeMkdir(o.output); err != nil {
-		return "", err
+		return "", fmt.Errorf("Backup folder. Could not create %s. Choose a writable folder or use Suggested folders. %w", o.output, err)
 	}
 	probe, err := os.CreateTemp(o.output, ".revive-write-test-*")
 	if err != nil {
-		return "", fmt.Errorf("Cannot write backups to that drive. %w", err)
+		return "", fmt.Errorf("Backup folder. Cannot write to %s. Choose a writable folder or use Suggested folders. %w", o.output, err)
 	}
 	err = probe.Close()
 	if err != nil {
@@ -160,11 +245,11 @@ func (o installOptions) install(payload []byte, digest string) (string, error) {
 		return "", err
 	}
 	if err = safeMkdir(filepath.Dir(dest)); err != nil {
-		return "", err
+		return "", fmt.Errorf("App folder. Cannot create %s. Choose a writable location or use Suggested folders. %w", filepath.Dir(dest), err)
 	}
 	temp, err := os.MkdirTemp(filepath.Dir(dest), ".setup-")
 	if err != nil {
-		return "", err
+		return "", fmt.Errorf("App folder. Cannot write under %s. Use Suggested folders for a local installation. %w", filepath.Dir(dest), err)
 	}
 	// Remove only files created by this attempt on failure. Never remove a
 	// destination tree or traverse an untrusted directory during rollback.
