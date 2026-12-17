@@ -1,0 +1,9 @@
+{"type":"session_meta","payload":{"id":"demo-studio-01","cwd":"Demo / Studio"}}
+{"type":"event_msg","timestamp":"2026-12-14T19:00:00Z","payload":{"type":"user_message","message":"Where did we leave the vocal edit for the bridge?"}}
+{"type":"response_item","timestamp":"2026-12-14T19:00:00Z","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Where did we leave the vocal edit for the bridge?"}]}}
+{"type":"event_msg","timestamp":"2026-12-14T19:01:00Z","payload":{"type":"agent_message","message":"The keeper is take 4. Take 2 has a cleaner breath before the last line. Both takes are still available."}}
+{"type":"response_item","timestamp":"2026-12-14T19:01:00Z","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"The keeper is take 4. Take 2 has a cleaner breath before the last line. Both takes are still available."}]}}
+{"type":"event_msg","timestamp":"2026-12-14T19:02:00Z","payload":{"type":"user_message","message":"Write a short note for the next session."}}
+{"type":"response_item","timestamp":"2026-12-14T19:02:00Z","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Write a short note for the next session."}]}}
+{"type":"event_msg","timestamp":"2026-12-14T19:03:00Z","payload":{"type":"agent_message","message":"Bridge edit notes\n\n1. Keep take 4 on the main playlist.\n2. Audition the breath from take 2.\n3. Check the crossfade with the backing vocals in, then print a reference."}}
+{"type":"response_item","timestamp":"2026-12-14T19:03:00Z","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Bridge edit notes\n\n1. Keep take 4 on the main playlist.\n2. Audition the breath from take 2.\n3. Check the crossfade with the backing vocals in, then print a reference."}]}}
