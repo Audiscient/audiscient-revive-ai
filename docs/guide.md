@@ -8,7 +8,9 @@ The screenshots show different examples made with synthetic files. Your results 
 
 Extract the whole Windows ZIP. `Setup.exe` installs for your Windows account and offers a desktop shortcut. To run directly from the extracted folder, open `AudiscientReviveAI.exe` instead. Neither option requires Git, Go, Python or an online account for local recovery.
 
-In Setup, **Install under** is the parent folder. The v3.28 installer adds `Audiscient Revive AI\3.28.0`. In **Save backups and safety copies in**, pick a writable private folder outside the app and source folders. Another physical drive is preferable because a failed drive can take both the live files and their backups with it.
+In Setup, **Install under** is the parent folder. The v3.29.1 installer adds `Audiscient Revive AI\3.29.1`. In **Save backups and safety copies in**, pick a writable private folder outside the app and source folders. Another physical drive is preferable because a failed drive can take both the live files and their backups with it.
+
+**If setup stops**, click **Suggested folders**, check both paths and click **Install**. A numbered app folder keeps the existing installation intact. To use your previous backups, select the parent of `Codex Recovery Copies` or `CodexRecovery-store`. Setup leaves existing backups in place.
 
 ![Windows setup showing the program on C and a separate backup folder on D](images/setup.png)
 
