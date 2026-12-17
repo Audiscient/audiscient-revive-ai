@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = 259
+EXPECTED = 260
 
 
 def main():
@@ -38,6 +38,11 @@ def main():
             if line.startswith(("--- FAIL:", "--- SKIP:", "panic:")):
                 print(line)
         if result.returncode:
+            # Preserve the fault and the top of the stack even if a native
+            # crash ends with thousands of lines from idle Go workers.
+            last = result.stdout.rfind("=== RUN")
+            if last >= 0 and len(result.stdout) - last > 16000:
+                print(result.stdout[last:last + 4000])
             print(result.stdout[-16000:])
         rows = re.findall(r"^--- (PASS|FAIL|SKIP): (Test\w+) ", result.stdout, re.M)
         counts = Counter(status for status, _ in rows)
