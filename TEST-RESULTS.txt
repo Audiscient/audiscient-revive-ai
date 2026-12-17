@@ -1,3 +1,41 @@
+AUDISCIENT REVIVE AI 3.29.0     /     WINDOWS PREVIEW
+December 16, 2026     /     Local build     /     Go 1.27.5     /     Python 3.13.15
+
+WINDOWS x64
+273 top-level tests passed. Zero failed. Zero skipped.
+The test runner checks each name against the compiled test list.
+The 110 preview checks also passed with only Windows System32 on PATH.
+All six demo checks passed. These selections overlap the full suite.
+
+The synthetic accuracy checks accepted six valid examples, held six
+uncertain examples for review and withheld six format errors. All 18
+original files kept their bytes. Identical counts of NULs produced
+different decisions when the surrounding data differed. The checks
+also covered backup protection and invalidation of stale review choices.
+
+The read-only history checks recovered both versions of test files
+in Windows paths of 227, 249, 289 and 501 characters, with the original
+hashes intact. Loose and packed history were exercised without a Git
+command in the reader's search path. An intentionally damaged test
+pack produced a warning and left the current file available.
+
+NATIVE WINDOWS CHECKS
+Both x64 and ARM64 compiled. Default go vet ./... completed with no
+diagnostics on either target. All 12 previously reported findings were
+addressed without disabling an analyzer. The embedded configuration
+rule digest matched. See docs/native-review.md for remaining limits.
+
+LIMITS
+These results describe local synthetic tests. No live account, private
+sessions, assistant service or ARM64 hardware was tested. This is an
+unsigned preview. Additional hardware and independent testing are still
+needed. No check can guarantee a complete recovery. Keep a second backup.
+
+-----------------------------------------------------------------------
+ARCHIVE     /     3.28 AND EARLIER
+The following historical results and warnings describe older builds.
+-----------------------------------------------------------------------
+
 AUDISCIENT REVIVE AI 3.28.0     /     WINDOWS PRE-RELEASE
 December 16, 2026     /     Windows x64     /     Go 1.27.5
 

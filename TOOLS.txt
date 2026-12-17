@@ -1,4 +1,4 @@
-Audiscient Revive AI 3.28.0  |  Developer tools
+Audiscient Revive AI 3.29.0  |  Developer tools
 Developed by Brandon Belong
 
 Use Run-Synthetic-Tests.cmd for the full native suite. Run-Preview-Checks.cmd

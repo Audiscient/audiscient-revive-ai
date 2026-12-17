@@ -1,5 +1,12 @@
 # Release notes
 
+## 3.29.0 · Windows preview · December 16, 2026
+
+- Install from the repository using `Offline-Setup/Install.cmd` or copy one matching Setup.exe to a Windows PC. Both installers embed the app, readers, manual and demos. Setup checks local components before writing the installation.
+- Project Files reads supported local Git history directly, including long Windows paths, detached commits, packed references and indexed object packs. This replaces the earlier calls to Git. Unsupported history stays visible as a partial result. The original project stays in place.
+- Windows messages now use short-lived copies and narrowly scoped replies. Clipboard transfers check size and ownership. SQLite and certificate validation read bounded records while the provider is active.
+- Both targets run the default Go static checks. Release tests now compare the names of all runnable tests with their results. Packaging tests run setup and the installed app with no developer tools on the search path.
+
 ## 3.28.0 · Windows preview · December 16, 2026
 
 - Project history recovery now recognizes the Windows short and long names for the same Git folder. A different project, parent directory or linked folder remains outside the selected scope.
