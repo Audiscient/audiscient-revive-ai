@@ -1,6 +1,6 @@
 # Codex Recovery v3.24.0 · GitHub readiness
 
-> **Historical report for 3.24 only.** See [current test results](../TEST-RESULTS.txt) for 3.28. This review covers the original Windows bundle. The initial 3.24 source draft added an MIT license for original code, third-party notices, contribution guidance and a six-test demonstration. That draft preserved the 3.24 code and historical results. The current release includes fixes.
+> **Historical report for 3.24 only.** See [current test results](../TEST-RESULTS.txt) for 3.29. This review covers the original Windows bundle. The initial 3.24 source draft added an MIT license for original code, third-party notices, contribution guidance and a six-test demonstration. That draft preserved the 3.24 code and historical results. The current release includes fixes.
 
 **Recommendation — start with a private repository. Hold the public Windows download until the test suite runs through and the remaining safety questions are resolved.** Keep the existing three-step workflow and strict validation.
 

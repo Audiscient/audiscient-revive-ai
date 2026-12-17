@@ -40,6 +40,17 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\Build-Windows.cmd
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Check native interfaces on x64 and ARM64
+        working-directory: source
+        shell: pwsh
+        run: |
+          $env:CGO_ENABLED = "0"
+          $env:GOPROXY = "off"
+          foreach ($arch in @("amd64","arm64")) {
+            $env:GOARCH = $arch
+            go vet -mod=vendor ./...
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
       - name: Run all Windows x64 tests with pass, fail and skip totals
         shell: pwsh
         run: python -B tools/check_windows.py

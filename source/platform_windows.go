@@ -20,6 +20,11 @@ var moveFile = kernel.NewProc("MoveFileExW")
 func u16(s string) *uint16  { p, _ := syscall.UTF16PtrFromString(s); return p }
 func ptr(p *uint16) uintptr { return uintptr(unsafe.Pointer(p)) }
 func isLink(p string, st os.FileInfo) bool {
+	// Query the same unlinked object even on systems with the old
+	// Win32 path limit. Do not normalize a device namespace or a relative path.
+	if len(p) >= 240 && filepath.IsAbs(p) && filepath.Clean(p) == p && !strings.HasPrefix(p, `\\`) {
+		p = `\\?\` + p
+	}
 	a, e := syscall.GetFileAttributes(u16(p))
 	return e != nil || a&syscall.FILE_ATTRIBUTE_REPARSE_POINT != 0 || st.Mode()&os.ModeSymlink != 0
 }

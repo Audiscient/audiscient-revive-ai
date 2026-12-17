@@ -1,0 +1,50 @@
+AUDISCIENT REVIVE AI 3.29.1  |  WINDOWS RUNTIME
+
+Installing or running
+Use a supported 64-bit Windows desktop with a writable local folder.
+Choose x64 for Intel or AMD. The ARM64 build still needs a hardware test.
+The app runs as the current user. It needs no developer account, key,
+online installer, administrator prompt, or extra language runtime.
+
+The Windows ZIP includes both the portable app and a self-contained
+Setup.exe. Either can be used offline. The setup file also contains
+the sample data, offline manual, notices and local checks. Keep the
+installed version folder intact for help and demos.
+
+Included in the executable
+  Go runtime, JSON and JSON Lines validation, TOML parser, configuration
+  rules, Zstandard decoder and encoder, and local Git history reader.
+  No Python, pip, Git installation, Go compiler, zstd.exe, .NET installer,
+  Visual C++ redistributable installer, Windows SDK or ADK is required.
+
+Provided by Windows
+  Win32 desktop controls, shell and file dialogs, Windows SQLite
+  (winsqlite3.dll), Windows data protection for restore receipts and
+  certificate verification. Setup checks the local components used by
+  recovery before it writes the installation. System DLLs stay in Windows.
+  Do not download loose DLLs or put them beside the application.
+
+Check without touching real sessions
+  Open Verify-Offline.cmd beside AudiscientReviveAI.exe. It checks TOML,
+  JSON, Zstandard, an in-memory SQLite database and a disposable protected
+  receipt. It does not scan your chats or contact an assistant.
+  Use Try-Recovery.cmd to run the separate practice workflow.
+
+Optional features
+  Local Git history works without Git on disk. It reads a project's own
+  .git folder, reachable commits, loose objects and supported indexed packs.
+  Shared worktrees, external stores, missing objects, newer unsupported
+  formats or oversized data may produce a partial export. Review warnings.
+  Assistant requests, opening external editors and launching other apps
+  require the corresponding software or service. Revive does not install
+  them, sign you in, or recover cloud-only conversations.
+
+For developers only
+  The Windows build uses Go 1.27.5 and Python 3.10+ with the standard
+  library. This build used Python 3.13.15. Git for Windows creates test
+  repositories. The optional python_toml comparison build needs Python
+  3.11+ and is separate from the shipped native build. Dependencies and
+  license notices for the native application are included in the source.
+  See README.md and docs/maintenance.md in the source repository.
+
+Back up before restoring. A successful check cannot guarantee recovery.

@@ -17,9 +17,15 @@ If your computer freezes while Codex is saving a session, the last record may be
 
 This is an unsigned Windows preview. OpenAI has not endorsed this project.
 
-1. **[Download the Windows preview](https://github.com/Audiscient/audiscient-revive-ai/releases) and extract it.** For Intel or AMD PCs, use `AudiscientReviveAI-v3.28-Windows-x64.zip`. The ARM64 build is untested on Arm hardware. GitHub’s source ZIP requires a [local build](#build-and-test).
+**Using the repository download?** Extract the full folder and open [Offline-Setup](Offline-Setup/START-HERE.txt). Double-click `Install.cmd` to select the matching installer automatically. Setup works without a network connection. The two installers are also available directly in `Offline-Setup/x64` and `Offline-Setup/ARM64`.
+
+**Using a portable ZIP?**
+
+1. **Extract the Windows package.** Use the x64 ZIP on Intel or AMD. ARM64 was cross-compiled and still needs a hardware test. The [release page](https://github.com/Audiscient/audiscient-revive-ai/releases) lists published versions.
 2. **Try the demo first.** Open `Try-Recovery.cmd` and choose **Scan files**. Each run uses [fresh sample files](docs/evidence.md#try-the-windows-demo). Close the demo before switching to your own files.
 3. **Choose how to run the app.** Open `Setup.exe` to choose separate app and backup locations, or run `AudiscientReviveAI.exe` directly. Choose a private backup folder outside the app and the folder being scanned, ideally on a different physical drive.
+
+**If setup stops**, click **Suggested folders**, check both paths and click **Install**. A numbered app folder keeps the existing installation intact. To use your previous backups, select the parent of `Codex Recovery Copies` or `CodexRecovery-store`. Setup leaves existing backups in place.
 
 ## Back up and recover
 
@@ -32,6 +38,12 @@ This is an unsigned Windows preview. OpenAI has not endorsed this project.
 | Read a ChatGPT export | Choose **Chats > Open ChatGPT export** and select the downloaded ZIP or conversation JSON file. The recovered text stays local. |
 
 ![Check files showing a settings error and a recoverable session in a sample scan](docs/images/check.png)
+
+## What runs offline
+
+The app includes its JSON, TOML, Zstandard and Git history readers. It uses Windows SQLite and data protection. No Python, Go, Git, Windows SDK or deployment kit is needed to install or use local recovery. Run `Verify-Offline.cmd` for a local check with synthetic data. See [runtime requirements](RUNTIME.txt).
+
+**Project Files** reads the selected folder and up to ten reachable local commits. A missing or unsupported Git object produces a warning. Review the exported versions before copying anything back. The app never checks out a commit or executes a repository hook. Online assistants and external editors are optional.
 
 ## Get help
 
@@ -51,7 +63,7 @@ See [the cases and their limits](docs/evidence.md) or [how to contribute a new c
 
 ## Build and test
 
-Use Windows x64 with Git for Windows, Go 1.27.5 and Python 3.10 or newer. Open PowerShell in the repository root. Close Codex and ChatGPT before running the full test suite.
+For development, use Windows x64 with Git for Windows, Go 1.27.5 and Python 3.10 or newer. We used Python 3.13.15 for this build. Git creates synthetic test projects. Open PowerShell in the repository root. Close Codex and ChatGPT before running the full test suite.
 
 ```powershell
 .\Verify-Demo.cmd
@@ -59,7 +71,7 @@ Use Windows x64 with Git for Windows, Go 1.27.5 and Python 3.10 or newer. Open P
 python tools/check_windows.py
 ```
 
-The [six demo checks](docs/demo.md) use synthetic data. The build creates `AudiscientReviveAI.exe` in the repository root. See the [test report](TEST-RESULTS.txt), [release notes](CHANGELOG.md) and [packaging instructions](docs/maintenance.md#build-and-package) for details. The [native Windows review](docs/native-review.md) lists open static analysis findings.
+The [six demo checks](docs/demo.md) use synthetic data. The build creates `AudiscientReviveAI.exe` in the repository root. See the [test report](TEST-RESULTS.txt), [release notes](CHANGELOG.md) and [packaging instructions](docs/maintenance.md#build-and-package) for details. The [native Windows review](docs/native-review.md) explains how the earlier pointer warnings were addressed and which checks still need hardware.
 
 ## Maintainer and license
 

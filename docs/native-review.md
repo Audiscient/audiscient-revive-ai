@@ -1,6 +1,21 @@
 # Native interface review
 
-Go 1.27.5 on Windows x64 flagged the following conversions in the default `go vet ./...` run. They involve pointer-sized values returned by native functions or supplied in window callbacks. Each needs review of its lifetime, alignment and size in the relevant Windows ABI. This list is a review record. It does not suppress the analyzer.
+## Version 3.29
+
+The default `go vet ./...` check now runs on both Windows targets. The build keeps all analyzers enabled. Static checks cannot prove memory safety.
+
+| Boundary | What changed |
+| --- | --- |
+| Window messages | Check alignment, committed data pages, length and control identity. Copy known fixed-width records synchronously. Write only the two fields Windows expects for menu dimensions, tracking size or text colors. |
+| SQLite | Read exactly two bytes of the current row after the byte count check. An unreadable result stops validation before the next step. |
+| WinTrust | Check the provider header size and context location while the provider owns them. Refuse an absent signer or unknown publisher. |
+| Clipboard | Check the allocated block and capacity, copy while locked, check unlock, transfer ownership only on success and free unsuccessful allocations. |
+
+The native owner must keep the buffer alive throughout a synchronous copy. Page checks alone cannot establish the lifetime of an external object. Tests check layout and bounds, incorrect senders, a synthetic unsigned file and a disposable memory block. They leave the user's clipboard alone. A physical Windows on Arm test and independent review of provider behavior are still outstanding.
+
+## Historical review
+
+In version 3.28, Go 1.27.5 on Windows x64 flagged the following conversions in the default `go vet ./...` run. They involve pointer-sized values returned by native functions or supplied in window callbacks. Each needs review of its lifetime, alignment and size in the relevant Windows ABI. This list is a review record. It does not suppress the analyzer.
 
 | Area | Checks for a reviewer |
 | --- | --- |
@@ -9,7 +24,7 @@ Go 1.27.5 on Windows x64 flagged the following conversions in the default `go ve
 | Win32 window callbacks | Confirm the specific message, structure, pointer width and bounds for drawing, sizing and list notifications. |
 | Clipboard | Confirm allocation size, lock duration, transfer of ownership and failure cleanup, including the desktop test fixture. |
 
-## Recorded output
+## Archived findings from 3.28
 
 ```text
 check_db_windows.go:115:21: possible misuse of unsafe.Pointer
@@ -26,4 +41,4 @@ sample_clipboard_windows.go:55:29: possible misuse of unsafe.Pointer
 desktop_windows_test.go:90:28: possible misuse of unsafe.Pointer
 ```
 
-The independent `go vet -unsafeptr=false ./...` run completed without additional diagnostics. The ordinary vet run still reports the sites above. Review them on both target architectures before a stable release.
+The independent `go vet -unsafeptr=false ./...` run completed without additional diagnostics. That run described the earlier build. Version 3.29 runs the default checks on each target.

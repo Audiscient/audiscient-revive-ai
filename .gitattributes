@@ -14,3 +14,4 @@ source/config-rules.json -text
 source/testdata/** -text
 source/vendor/** -text
 Demo-*/** -text
+/Offline-Setup/** -text

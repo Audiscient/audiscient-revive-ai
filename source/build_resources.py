@@ -5,7 +5,7 @@ P=Path(__file__).resolve().parent
 pack=struct.pack
 manifest=b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
- <assemblyIdentity type="win32" name="CodexRecovery.LocalDesktop" version="3.28.0.0" processorArchitecture="amd64"/>
+ <assemblyIdentity type="win32" name="CodexRecovery.LocalDesktop" version="3.29.1.0" processorArchitecture="amd64"/>
   <description>Audiscient Revive AI - Local recovery for Codex</description>
   <dependency><dependentAssembly><assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls" version="6.0.0.0" processorArchitecture="*" publicKeyToken="6595b64144ccf1df" language="*"/></dependentAssembly></dependency>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>

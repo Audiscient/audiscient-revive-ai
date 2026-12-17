@@ -112,7 +112,11 @@ func checkPrivateDatabase(ctx context.Context, path string) (bool, error) {
 	if count != 2 {
 		return false, nil
 	}
-	pair := (*[2]byte)(unsafe.Pointer(t))
+	// Copy exactly two UTF-8 bytes while the statement owns this row.
+	pair, readable := nativeValue[[2]byte](t)
+	if !readable {
+		return false, errors.New("SQLite result could not be read safely. Keep this snapshot for review")
+	}
 	if pair[0] != 'o' || pair[1] != 'k' {
 		return false, nil
 	}

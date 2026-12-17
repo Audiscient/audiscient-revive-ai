@@ -9,7 +9,9 @@ Audiscient Revive AI replaces Audiscient Corruption Repair and Belong Recovery. 
 Extract the whole ZIP. Open Setup.exe to install for your Windows account or open AudiscientReviveAI.exe to run directly from the extracted folder. Use x64 for Intel or AMD and ARM64 for Windows on Arm. The ARM64 build has been compiled only. This is an independent, unsigned preview. It runs locally. Try-Recovery.cmd opens a disposable set of examples that you can use to practice the complete workflow.
 
 SETUP AND STORAGE
-In Setup.exe, choose a drive or writable parent folder for the app. Check the full path shown. Setup adds Audiscient Revive AI\3.28.0 and will not replace an existing version folder. Pick a separate private folder for backups and safety copies. Choose another physical drive if possible. Leave the desktop shortcut checked if you want it, then select Install. Neither option requires Git.
+In Setup.exe, choose a drive or writable parent folder for the app. Check the full path shown. Setup adds Audiscient Revive AI\3.29.1 and will not replace an existing version folder. Pick a separate private folder for backups and safety copies. Choose another physical drive if possible. Leave the desktop shortcut checked if you want it, then select Install. Neither option requires Git.
+
+If setup stops, read which field is blocked. Click Suggested folders, review both locations and click Install. Setup proposes a numbered folder if this version already exists. Existing backups stay in place. To keep using an earlier backup location, select the parent of Codex Recovery Copies or CodexRecovery-store. The Browse button shows this parent when you pick a managed subfolder. Keep the app and backup destination outside .codex, projects and source copies. Use a writable local folder without links.
 
 Both launch options use the same Windows user settings. File > Properties > Save copies in changes where future runs go. Keep the earlier folder to review previous backups or undo a restore. Changing paths will not move existing copies. To uninstall, close the app and remove only its installed version folder and optional shortcut. Keep all saved copies and user settings.
 
@@ -261,7 +263,7 @@ For a downloaded ChatGPT ZIP or JSON choose Open ChatGPT export. See the ChatGPT
 
 ## Project Files | Collect a separate project copy
 
-1. Choose a project folder containing your source files. Choose an existing save folder outside it. If you want to inspect recent committed versions, enable local Git history. The desktop app searches up to 10 recent commits when Git is available.
+1. Choose a project folder containing your source files. Choose an existing save folder outside it. If you want to inspect recent committed versions, enable local Git history. The built-in reader checks up to 10 reachable commits without installing Git. Select a project with its own .git directory. Links, external stores and missing objects can limit recovery. Check the export warnings.
 
 2. Choose Find and export files. Use Cancel if necessary. Open review report to inspect current source, nearby backup files and earlier versions. Check the date, original path and hash. A prior version may be older than the one you want.
 
@@ -280,7 +282,7 @@ Choose File > Properties to set the Codex folder, save location and project fold
 
 Keep Start with every replacement unchecked on to make every restore choice yourself. Turning it off can preselect straightforward replacements in a new plan. Older backups and repairs with omissions start unchecked. The initial selection for moving originals always starts empty.
 
-Save changes stores these settings in %LOCALAPPDATA%\CodexRecovery\properties-v310.json. Version 3.28 also reads preferences saved by versions 3.10 through 3.27. Your saved issue filter is respected. The demos and safe start keep settings only in the current window. Cancel or Esc leaves Properties without applying edits.
+Save changes stores these settings in %LOCALAPPDATA%\CodexRecovery\properties-v310.json. Version 3.29 also reads preferences saved by versions 3.10 through 3.28. Your saved issue filter is respected. The demos and safe start keep settings only in the current window. Cancel or Esc leaves Properties without applying edits.
 
 REPORTS AND EXPORTS
 File > Save report saves completed results as JSON. Ctrl+S saves a report, or saves the settings when Properties is open. A report cannot authorize a restore.
@@ -421,7 +423,7 @@ Audiscient Revive AI
 Detect. Repair. Recover.
 
 Developed by Brandon Belong
-Version 3.28.0   •   Windows preview
+Version 3.29.1   •   Windows preview
 
 ABOUT THIS TOOL
 Checks and repairs work offline. You can choose to ask an AI assistant for a second opinion. This independent utility helps you check local Codex files, preserve damaged originals and recover readable conversations. It also works with downloaded ChatGPT exports. OpenAI has not endorsed this utility.

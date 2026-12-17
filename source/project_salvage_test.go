@@ -431,7 +431,7 @@ func projectTestGitInput(t *testing.T, root string, input []byte, args ...string
 	if e != nil {
 		t.Skip("Git not installed for isolated repository test")
 	}
-	cmd := exec.Command(exe, append([]string{"-C", root, "-c", "user.name=Recovery Test", "-c", "user.email=recovery@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=" + os.DevNull, "-c", "core.fsmonitor=false", "-c", "log.showSignature=false"}, args...)...)
+	cmd := exec.Command(exe, append([]string{"-C", root, "-c", "user.name=Recovery Test", "-c", "user.email=recovery@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=" + os.DevNull, "-c", "core.fsmonitor=false", "-c", "core.longpaths=true", "-c", "log.showSignature=false"}, args...)...)
 	for _, v := range os.Environ() {
 		k, _, _ := strings.Cut(v, "=")
 		if !strings.HasPrefix(strings.ToUpper(k), "GIT_") {

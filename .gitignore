@@ -109,3 +109,7 @@ review.html
 !/source/testdata/companion.sqlite-wal
 !/source/testdata/orphan.sqlite
 !/source/testdata/state.sqlite
+
+# Only the two verified self-contained release installers are versioned.
+!/Offline-Setup/x64/Setup.exe
+!/Offline-Setup/ARM64/Setup.exe

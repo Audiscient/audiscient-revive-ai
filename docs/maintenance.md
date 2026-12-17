@@ -13,7 +13,7 @@ Brandon Belong leads the project. This is a pre-release. There are no verified p
 ## Next checks
 
 1. Test Windows on Arm on hardware. Exercise redirected Documents and removable storage.
-2. Review the native Windows pointer sites recorded in [the test report](../TEST-RESULTS.txt).
+2. Repeat the [native Windows checks](native-review.md) whenever a message structure or provider changes.
 3. Collect synthetic reports of incompatible formats. Add both a refusal case and a valid control before changing a rule.
 4. Track results per version, including use of Undo after interruption. Report only data volunteered by testers. The app has no usage counter for this purpose.
 
@@ -48,5 +48,7 @@ Use the [Windows build instructions](../README.md#build-and-test) from a clean c
 | `python tools/package_windows.py` | Build offline setup for both architectures and test the embedded x64 installer payload. Verify the two app ZIPs, developer tools and SHA-256 checksums in a fresh `dist` folder. |
 | `python tools/project_demo.py` | Create a separate [two-commit project demo](demo.md#project-history-demo) in a temporary folder. |
 | `python tools/verify_schema.py` | Check the bundled rule digest. See [schema provenance](../THIRD_PARTY.md#configuration-rule-provenance) to reproduce the projection from source. |
+
+Run `python tools/stage_installers.py --stage` after packaging. It creates a fresh `dist/Offline-Setup` folder. Review its checksums and replace the repository's release copies of `x64/Setup.exe`, `ARM64/Setup.exe` and `SHA256SUMS.txt` together. Run `python tools/stage_installers.py` to compare the repository copies to the fresh build. Only these two compiled installers belong in the repository. Do not add temporary executables or unrelated archives.
 
 Review the [release checklist](release.md) before tagging or publishing. The preview needs no account or API key for local tests.

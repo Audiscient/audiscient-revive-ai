@@ -78,17 +78,11 @@ func TestChatClipboardFileAndText(t *testing.T) {
 	}
 	// Validate the memory representation with the Shell API. Never open
 	// the user's clipboard or send a keystroke in the test suite.
-	mem, _, _ := kernel.NewProc("GlobalAlloc").Call(0x42, uintptr(len(b)))
-	if mem == 0 {
-		t.Fatal("allocation")
+	mem, err := clipboardBlock(b)
+	if err != nil {
+		t.Fatal(err)
 	}
 	defer kernel.NewProc("GlobalFree").Call(mem)
-	dst, _, _ := kernel.NewProc("GlobalLock").Call(mem)
-	if dst == 0 {
-		t.Fatal("lock")
-	}
-	copy(unsafe.Slice((*byte)(unsafe.Pointer(dst)), len(b)), b)
-	kernel.NewProc("GlobalUnlock").Call(mem)
 	var f [1024]uint16
 	count, _, _ := shell.NewProc("DragQueryFileW").Call(mem, 0xFFFFFFFF, 0, 0)
 	size, _, _ := shell.NewProc("DragQueryFileW").Call(mem, 0, uintptr(unsafe.Pointer(&f[0])), uintptr(len(f)))
